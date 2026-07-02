@@ -13,6 +13,23 @@ const reasons = [
     body: "Aucune avance de frais pour vos transports médicaux éligibles, sur prescription.",
   },
 ];
+
+const testimonials = [
+  {
+    quote:
+      "Quelle chance d'avoir connu Anthony dans cette période de traitement si difficile. Je recommande à 400 %, sa conduite est excellentissime.",
+    initial: "S",
+    name: "Sophie M.",
+    context: "Transport médical",
+  },
+  {
+    quote:
+      "Merci Anthony, vous avez été génial \u{1F44D} Je vous recommande vivement. Je n'ai pas vu les 45 kms que nous avons passé ensemble, c'était bien cool de discuter avec vous ! Et pour info je suis bien rentré sur BDX. Un grand merci à vous !",
+    initial: "L",
+    name: "Laurent J.",
+    context: "Longue distance",
+  },
+];
 ---
 
 <section
@@ -52,40 +69,45 @@ const reasons = [
         </ul>
       </div>
 
-      <figure
-        class='relative rounded-2xl border border-white/10 bg-slate-800/80 p-8 shadow-soft-lg backdrop-blur'>
-        <div class='relative'>
-          <div class='mb-4 flex text-yellow-400' aria-label='Note 5 sur 5'>
-            <i class='fas fa-star'></i>
-            <i class='fas fa-star'></i>
-            <i class='fas fa-star'></i>
-            <i class='fas fa-star'></i>
-            <i class='fas fa-star'></i>
-          </div>
-          <blockquote class='text-lg leading-relaxed tabular-nums text-slate-100'>
-            « Quelle chance d'avoir connu Anthony dans cette période de
-            traitement si difficile. Je recommande à 400 %, sa conduite est
-            excellentissime. »
-          </blockquote>
-          <figcaption
-            class='mt-6 flex items-center gap-3 border-t border-white/10 pt-6'>
-            <span
-              class='flex h-11 w-11 items-center justify-center rounded-full bg-yellow-400 font-bold text-slate-900'>
-              S
-            </span>
-            <span class='flex-1'>
-              <span class='block text-sm font-semibold'>Sophie M.</span>
-              <span class='block text-xs text-slate-400'>Transport médical</span>
-            </span>
-            <a
-              href='#avis'
-              class='inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 transition hover:text-yellow-400'>
-              <i class='fab fa-google'></i>
-              <span class='tabular-nums'>Lire les 141 avis</span>
-            </a>
-          </figcaption>
-        </div>
-      </figure>
+      <div class='space-y-6'>
+        {
+          testimonials.map((testimonial) => (
+            <figure class='relative rounded-2xl border border-white/10 bg-slate-800/80 p-8 shadow-soft-lg backdrop-blur'>
+              <div class='relative'>
+                <div class='mb-4 flex text-yellow-400' aria-label='Note 5 sur 5'>
+                  <i class='fas fa-star' />
+                  <i class='fas fa-star' />
+                  <i class='fas fa-star' />
+                  <i class='fas fa-star' />
+                  <i class='fas fa-star' />
+                </div>
+                <blockquote class='text-lg leading-relaxed tabular-nums text-slate-100'>
+                  « {testimonial.quote} »
+                </blockquote>
+                <figcaption class='mt-6 flex items-center gap-3 border-t border-white/10 pt-6'>
+                  <span class='flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-yellow-400 font-bold text-slate-900'>
+                    {testimonial.initial}
+                  </span>
+                  <span class='flex-1'>
+                    <span class='block text-sm font-semibold'>
+                      {testimonial.name}
+                    </span>
+                    <span class='block text-xs text-slate-400'>
+                      {testimonial.context}
+                    </span>
+                  </span>
+                </figcaption>
+              </div>
+            </figure>
+          ))
+        }
+        <a
+          href='#avis'
+          class='inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 transition hover:text-yellow-400'>
+          <i class='fab fa-google'></i>
+          <span class='tabular-nums'>Lire les 142 avis</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
