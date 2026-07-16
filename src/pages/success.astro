@@ -4,11 +4,11 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout title='Demande envoyée | Taxi Anthony Gervais'>
   <main
-    class='flex min-h-[100dvh] items-center justify-center bg-slate-50 px-4 py-16'>
+    class='flex min-h-dvh items-center justify-center bg-slate-50 px-4 py-16'>
     <div
-      class='w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-soft-lg ring-1 ring-slate-200'>
+      class='confirm-card w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-soft-lg ring-1 ring-slate-200'>
       <div
-        class='mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100'>
+        class='confirm-badge mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100'>
         <i class='fas fa-check text-3xl text-green-600'></i>
       </div>
       <h1 class='mb-3 text-2xl font-bold text-slate-900'>Demande envoyée</h1>
@@ -31,3 +31,29 @@ import Layout from "../layouts/Layout.astro";
     </div>
   </main>
 </Layout>
+
+<style>
+  .confirm-card {
+    transition:
+      opacity 240ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @starting-style {
+    .confirm-card {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .confirm-badge {
+    transition:
+      opacity 260ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms,
+      transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms;
+  }
+  @starting-style {
+    .confirm-badge {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+</style>

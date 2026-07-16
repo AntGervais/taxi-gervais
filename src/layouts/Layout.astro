@@ -34,7 +34,7 @@ import "../styles/global.css";
     />
     <link rel='canonical' href={new URL(Astro.url.pathname, Astro.site)} />
 
-    <script type='application/ld+json'>
+    <script type='application/ld+json' is:inline>
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
@@ -1486,6 +1486,10 @@ import "../styles/global.css";
       content='https://taxi-gervais-85.fr/social-image.webp'
     />
     <slot name='head' />
+    <script is:inline>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("reveal-enabled");
+    </script>
     <!-- Font Awesome (Optimized) -->
     <link
       rel='stylesheet'
@@ -1497,5 +1501,31 @@ import "../styles/global.css";
   </head>
   <body class='bg-slate-900 text-slate-800 font-sans antialiased'>
     <slot />
+    <script>
+      const groups = document.querySelectorAll("[data-reveal]");
+      if (
+        document.documentElement.classList.contains("reveal-enabled") &&
+        "IntersectionObserver" in window &&
+        groups.length
+      ) {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+        );
+        for (const group of groups) {
+          Array.from(group.children).forEach((item, i) => {
+            (item as HTMLElement).style.transitionDelay = `${Math.min(i, 5) * 60}ms`;
+            io.observe(item);
+          });
+        }
+      }
+    </script>
   </body>
 </html>

@@ -167,6 +167,25 @@
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+
+  /* ==========================================================
+     Reveal au scroll — entrée échelonnée des grilles [data-reveal].
+     État masqué gaté par .reveal-enabled (posée par JS uniquement si
+     le mouvement n'est pas réduit) : sans JS ou en reduced-motion,
+     le contenu reste visible. Le stagger (transition-delay) est posé
+     en inline par le script d'observation.
+     ========================================================== */
+  .reveal-enabled [data-reveal] > * {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 300ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal-enabled [data-reveal] > .is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Respect des préférences de mouvement réduit */
