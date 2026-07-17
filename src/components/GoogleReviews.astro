@@ -899,13 +899,13 @@ const writeReviewLink =
       <div class='overflow-hidden -mx-4 p-4' id='sliderContainer'>
         <div
           id='reviewsSlider'
-          class='flex transition-transform duration-500 ease-in-out py-4'>
+          class='flex py-4 transition-transform duration-[400ms] [transition-timing-function:cubic-bezier(0.77,0,0.175,1)]'>
           {
             reviews.map((review, index) => (
               <div
                 class='w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4'
                 data-index={index}>
-                <div class='flex h-full flex-col rounded-2xl bg-white p-6 md:p-8 shadow-soft ring-1 ring-slate-200 transition duration-300 hover:shadow-soft-lg'>
+                <div class='flex h-full flex-col rounded-2xl bg-white p-6 md:p-8 shadow-soft ring-1 ring-slate-200 transition duration-200 hover:shadow-soft-lg'>
                   <div class='flex items-center mb-4'>
                     <div class='text-yellow-400 text-sm flex'>
                       {[...Array(review.rating)].map(() => (
@@ -965,8 +965,7 @@ const writeReviewLink =
           class='max-w-xs mx-auto mt-3 h-1 bg-slate-200 rounded-full overflow-hidden'>
           <div
             id='progressBar'
-            class='h-full bg-yellow-400 transition-all duration-500 ease-in-out'
-            style='width: 0%'>
+            class='h-full w-full origin-left scale-x-0 bg-yellow-400 transition-transform duration-500 ease-linear'>
           </div>
         </div>
       </div>
@@ -1047,8 +1046,8 @@ const writeReviewLink =
 
         // Update progress bar
         // We want the bar to be full when we reach the end
-        const progress = maxIndex > 0 ? (currentIndex / maxIndex) * 100 : 100;
-        progressBar.style.width = `${progress}%`;
+        const progress = maxIndex > 0 ? currentIndex / maxIndex : 1;
+        progressBar.style.transform = `scaleX(${progress})`;
       }
 
       function handleResize() {

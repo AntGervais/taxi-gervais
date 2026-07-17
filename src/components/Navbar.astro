@@ -38,8 +38,8 @@ const links = [
               href={link.href}
               aria-current={link.current ? "page" : undefined}
               class:list={[
-                "relative py-1 text-sm font-medium transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-yellow-400 after:transition-all after:duration-300 hover:text-yellow-400 hover:after:w-full",
-                link.current ? "text-yellow-400 after:w-full" : "text-slate-200",
+                "relative py-1 text-sm font-medium transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-yellow-400 after:transition-transform after:duration-300 hover:text-yellow-400 hover:after:scale-x-100",
+                link.current ? "text-yellow-400 after:scale-x-100" : "text-slate-200",
               ]}>
               {link.label}
             </a>

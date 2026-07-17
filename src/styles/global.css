@@ -129,8 +129,8 @@
 
   .surface-interactive {
     transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
   .surface-interactive:hover {
     transform: translateY(-4px);
