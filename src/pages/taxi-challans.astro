@@ -1,0 +1,442 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+// Motifs de course les plus fréquents à Challans : la ville est un pôle de
+// services du nord-Vendée (hôpital, gare TER) autant qu'un point de passage
+// vers le littoral.
+const motifs = [
+  {
+    icon: "fas fa-hospital",
+    title: "Centre hospitalier & professionnels de santé",
+    description:
+      "Consultations, examens et séances de soins au centre hospitalier Loire Vendée Océan, site de Challans, comme chez les praticiens de la ville. Transport conventionné CPAM sur prescription.",
+  },
+  {
+    icon: "fas fa-train",
+    title: "Gare de Challans & gare de La Roche-sur-Yon",
+    description:
+      "Rabattement vers la gare de Challans (ligne Nantes ↔ Saint-Gilles-Croix-de-Vie) ou vers la gare SNCF de La Roche-sur-Yon pour vos correspondances TGV vers Paris et Nantes.",
+  },
+  {
+    icon: "fas fa-store",
+    title: "Marché, centre-ville et rendez-vous",
+    description:
+      "Marché hebdomadaire, courses, rendez-vous administratifs ou soirée entre amis : je vous dépose au pied de votre destination, sans souci de stationnement.",
+  },
+  {
+    icon: "fas fa-umbrella-beach",
+    title: "Plages et îles du nord-Vendée",
+    description:
+      "Challans est la porte d'entrée du Marais Breton : Saint-Jean-de-Monts, Noirmoutier ou Saint-Gilles-Croix-de-Vie sont à 20 à 35 minutes de route.",
+  },
+];
+
+// Le gabarit des pages communes conserve 8 destinations littorales (la commune
+// de la page en cours n'y figure pas).
+const littoral = [
+  { href: "/taxi-saint-jean-de-monts/", label: "Saint-Jean-de-Monts" },
+  { href: "/taxi-noirmoutier/", label: "Noirmoutier" },
+  { href: "/taxi-saint-gilles-croix-de-vie/", label: "Saint-Gilles-Croix-de-Vie" },
+  { href: "/taxi-les-sables-d-olonne/", label: "Les Sables-d'Olonne" },
+  { href: "/taxi-talmont-saint-hilaire/", label: "Talmont-Saint-Hilaire" },
+  { href: "/taxi-jard-sur-mer/", label: "Jard-sur-Mer" },
+  { href: "/taxi-la-tranche-sur-mer/", label: "La Tranche-sur-Mer" },
+  { href: "/taxi-la-faute-sur-mer/", label: "La Faute-sur-Mer" },
+];
+---
+
+<Layout
+  title='Taxi Challans 24h/24 — Agréé CPAM, 8 Places | Gervais'
+  description='Taxi à Challans (85) : hôpital, gare, marché, Noirmoutier, Saint-Jean-de-Monts, aéroport Nantes. Agréé CPAM, véhicule 8 places. ☎ 06 33 96 80 23'>
+  <script type='application/ld+json' is:inline slot='head'>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Combien coûte un taxi entre La Roche-sur-Yon et Challans ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Comptez à partir de 110 € pour un trajet de jour entre La Roche-sur-Yon et Challans, soit environ 50 km et 45 minutes de route. Le prix suit les tarifs réglementés de la Vendée (prise en charge de 2,94 € puis tarif au kilomètre) et varie selon le point de prise en charge exact et l'horaire : un tarif de nuit s'applique entre 19h et 7h, ainsi que les dimanches et jours fériés. Appelez le 06 33 96 80 23 pour un devis gratuit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le transport vers le centre hospitalier de Challans est-il pris en charge ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, si votre médecin vous a prescrit un transport en taxi. Taxi Anthony Gervais est agréé CPAM : avec une prescription médicale valide et votre carte Vitale, je facture directement la CPAM et votre mutuelle pour vos trajets vers le centre hospitalier Loire Vendée Océan, site de Challans. Vous n'avez aucun frais à avancer si vous êtes éligible au tiers payant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on réserver un taxi de Challans vers Noirmoutier ou Saint-Jean-de-Monts ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Challans est le point de passage naturel vers le littoral nord-vendéen : Saint-Jean-de-Monts est à environ 20 minutes, Saint-Gilles-Croix-de-Vie à 25 minutes et l'île de Noirmoutier à environ 35 minutes par le pont. L'aéroport de Nantes Atlantique est à environ 1h de route."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il réserver à l'avance pour un taxi à Challans ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Challans se situe à environ 45 minutes de ma commune de stationnement, La Roche-sur-Yon : la réservation est donc recommandée, idéalement 24 à 48h à l'avance pour un rendez-vous médical, un train ou un vol matinal. Le service fonctionne 24h/24 et 7j/7 sur réservation, y compris les week-ends et jours fériés."
+          }
+        }
+      ]
+    }
+  </script>
+  <Navbar />
+  <main>
+    <!-- Hero Section -->
+    <section class='bg-slate-900 text-white py-20'>
+      <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <div class='max-w-3xl'>
+          <div
+            class='inline-block bg-yellow-400 text-slate-900 px-4 py-2 rounded-full text-sm font-bold mb-6'>
+            <i class='fas fa-map-marker-alt mr-2'></i>
+            Cœur du Marais Breton Vendéen
+          </div>
+          <h1 class='text-4xl md:text-5xl font-bold mb-6 leading-tight'>
+            Votre Taxi à <span class='text-yellow-400'>Challans</span>, 24h/24
+            dans le Marais Breton
+          </h1>
+          <p class='text-xl text-slate-300 mb-8'>
+            Chauffeur de taxi indépendant et agréé CPAM, je dessers Challans et
+            tout le nord de la Vendée : centre hospitalier, gare, marché,
+            liaisons vers le littoral et l'aéroport de Nantes. Véhicule 8 places.
+          </p>
+          <a
+            href='tel:0633968023'
+            class='inline-flex flex-col sm:flex-row items-center gap-2 bg-yellow-400 text-slate-900 px-6 sm:px-8 py-4 rounded-full font-bold hover:bg-yellow-300 transition duration-200 hover:-translate-y-0.5 active:scale-[0.98] text-lg text-center'>
+            <span class='flex items-center'>
+              <i class='fas fa-phone-alt mr-2'></i>
+              <span class='hidden sm:inline'>Réserver mon trajet Challans</span>
+              <span class='sm:hidden'>Réserver</span>
+            </span>
+            <span class='whitespace-nowrap'>06 33 96 80 23</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liaison + infos trajet -->
+    <section class='py-20 bg-white text-slate-700'>
+      <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16'>
+        <h2 class='text-3xl font-bold text-slate-900 mb-4'>
+          Taxi Challans ↔ La Roche-sur-Yon : votre liaison directe
+        </h2>
+        <p class='max-w-3xl mx-auto text-lg'>
+          Située à environ 45 minutes de La Roche-sur-Yon, Challans est le pôle
+          de services du Marais Breton Vendéen : commerces, marché réputé, gare
+          TER et centre hospitalier y attirent tout le nord du département. Taxi
+          Gervais assure la liaison en toute saison, sur réservation.
+        </p>
+      </div>
+
+      <div
+        class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12'>
+        <div class='space-y-6'>
+          <div class='flex items-start'>
+            <div class='bg-yellow-100 p-3 rounded-full mr-4 text-yellow-600'>
+              <i class='fas fa-heart-pulse'></i>
+            </div>
+            <div>
+              <h3 class='text-xl font-bold text-slate-900 mb-2'>
+                Transport médical conventionné
+              </h3>
+              <p>
+                Agréé CPAM, je prends en charge vos trajets vers le centre
+                hospitalier et les cabinets médicaux de Challans. Avec une
+                prescription valide, <strong
+                  ><a
+                    href='/transport-medical-cpam/'
+                    class='text-yellow-700 hover:underline'
+                    >aucun frais à avancer</a
+                  ></strong
+                > : je facture directement votre CPAM et votre mutuelle.
+              </p>
+            </div>
+          </div>
+          <div class='flex items-start'>
+            <div class='bg-yellow-100 p-3 rounded-full mr-4 text-yellow-600'>
+              <i class='fas fa-users'></i>
+            </div>
+            <div>
+              <h3 class='text-xl font-bold text-slate-900 mb-2'>
+                Transport de Groupes & Familles
+              </h3>
+              <p>
+                Grâce à mon <strong
+                  ><a
+                    href='/taxi-8-places-transport-groupe/'
+                    class='text-yellow-700 hover:underline'
+                    >véhicule 8 places</a
+                  ></strong
+                > récent et confortable, déplacez toute la famille ou l'équipe en
+                un seul trajet, bagages compris et sans supplément.
+              </p>
+            </div>
+          </div>
+          <div class='flex items-start'>
+            <div class='bg-yellow-100 p-3 rounded-full mr-4 text-yellow-600'>
+              <i class='fas fa-coins'></i>
+            </div>
+            <div>
+              <h3 class='text-xl font-bold text-slate-900 mb-2'>
+                Tarif Transparent
+              </h3>
+              <p>
+                Prix annoncé à l'avance, calculé selon les <a
+                  href='/tarifs/'
+                  class='text-yellow-700 hover:underline'
+                  >tarifs réglementés de la Vendée</a
+                >. Paiement par carte bancaire à bord et facture sur demande.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class='card-accent surface surface-interactive p-8 flex flex-col justify-center'>
+          <h3 class='text-2xl font-bold text-slate-900 mb-4'>Infos Trajet</h3>
+          <ul class='space-y-4'>
+            <li class='flex justify-between border-b border-slate-200 pb-2'>
+              <span class='font-medium'>Distance :</span>
+              <span>~50 km</span>
+            </li>
+            <li class='flex justify-between border-b border-slate-200 pb-2'>
+              <span class='font-medium'>Temps estimé :</span>
+              <span>45 à 55 minutes</span>
+            </li>
+            <li class='flex justify-between border-b border-slate-200 pb-2'>
+              <span class='font-medium'>Estimation Prix (Jour) :</span>
+              <span>à partir de 110€</span>
+            </li>
+            <li class='flex justify-between'>
+              <span class='font-medium text-yellow-600'>Disponibilité :</span>
+              <span>7j/7 sur réservation</span>
+            </li>
+          </ul>
+          <p class='mt-6 text-xs text-slate-500 italic'>
+            *Les tarifs peuvent varier selon le point de départ précis et
+            l'horaire de prise en charge.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motifs de course -->
+    <section class='py-20 bg-slate-50'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='mb-14'>
+          <p
+            class='mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-yellow-600'>
+            Vos trajets
+          </p>
+          <h2 class='text-3xl font-bold text-slate-900 md:text-4xl'>
+            Vos trajets au départ ou à destination de Challans
+          </h2>
+          <p class='mt-4 max-w-2xl text-slate-600'>
+            Un seul numéro pour tous vos déplacements, du rendez-vous médical au
+            transfert vers l'aéroport.
+          </p>
+        </div>
+
+        <div class='grid gap-6 md:grid-cols-2' data-reveal>
+          {
+            motifs.map((motif) => (
+              <div class='card-accent surface surface-interactive flex h-full flex-col p-8'>
+                <span class='mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-yellow-100 text-xl text-yellow-600'>
+                  <i class={motif.icon} />
+                </span>
+                <h3 class='text-xl font-bold text-slate-900'>{motif.title}</h3>
+                <p class='mt-3 text-sm leading-relaxed text-slate-600'>
+                  {motif.description}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div
+          class='mt-8 flex items-start gap-3 rounded-xl bg-yellow-50 p-4 text-sm text-yellow-900 ring-1 ring-yellow-200/60'>
+          <i class='fas fa-info-circle mt-0.5 text-yellow-600'></i>
+          <p>
+            Départ très matinal vers l'aéroport ou la gare ? Voir les <a
+              href='/taxi-gare-aeroport-nantes/'
+              class='font-semibold underline underline-offset-2 hover:text-yellow-950'
+              >transferts gare & aéroport de Nantes</a
+            > et la <a
+              href='/disponibilite-24h/'
+              class='font-semibold underline underline-offset-2 hover:text-yellow-950'
+              >disponibilité 24h/24</a
+            >.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations depuis Challans -->
+    <section class='py-20 bg-slate-900 text-white'>
+      <div class='max-w-screen-xl mx-auto px-4'>
+        <h2 class='text-3xl font-bold mb-4 text-center text-yellow-400'>
+          Challans, porte d'entrée du littoral nord-vendéen
+        </h2>
+        <p class='mx-auto mb-12 max-w-3xl text-center text-slate-300'>
+          Depuis Challans, les plages du Marais Breton et les grandes stations
+          balnéaires sont à moins de 40 minutes. Je dessers également tout le
+          reste du littoral vendéen.
+        </p>
+        <div class='grid grid-cols-2 md:grid-cols-4 gap-4' data-reveal>
+          {
+            littoral.map((destination) => (
+              <a
+                href={destination.href}
+                class='p-4 text-center border border-slate-700 rounded-xl hover:bg-slate-800 hover:border-yellow-400 transition'>
+                {destination.label}
+              </a>
+            ))
+          }
+        </div>
+        <p class='mt-8 text-center text-sm text-slate-400'>
+          Retrouvez l'ensemble des communes et prestations sur la page <a
+            href='/taxi-vendee/'
+            class='font-semibold text-yellow-400 hover:underline'
+            >taxi en Vendée</a
+          >, ou consultez les <a
+            href='/taxi-rapatriement-panne-longue-distance/'
+            class='font-semibold text-yellow-400 hover:underline'
+            >trajets longue distance</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class='py-20 bg-white'>
+      <div class='mx-auto max-w-4xl px-4 sm:px-6 lg:px-8'>
+        <h2 class='mb-12 text-center text-3xl font-bold text-slate-900'>
+          Questions fréquentes sur le taxi à Challans
+        </h2>
+        <div class='space-y-6'>
+          <div class='surface-inset p-6'>
+            <h3 class='mb-3 flex items-start text-lg font-bold text-slate-900'>
+              <i class='fas fa-question-circle mr-3 mt-1 text-yellow-500'></i>
+              <span>Combien coûte un taxi entre La Roche-sur-Yon et Challans ?</span>
+            </h3>
+            <p class='ml-8 text-slate-700'>
+              Comptez <strong>à partir de 110 €</strong> pour un trajet de jour,
+              soit environ 50 km et 45 minutes de route. Le prix suit les <a
+                href='/tarifs/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >tarifs réglementés de la Vendée</a
+              > et varie selon le point de prise en charge et l'horaire : un tarif
+              de nuit s'applique entre 19h et 7h, ainsi que les dimanches et jours
+              fériés. Devis gratuit au 06 33 96 80 23.
+            </p>
+          </div>
+
+          <div class='surface-inset p-6'>
+            <h3 class='mb-3 flex items-start text-lg font-bold text-slate-900'>
+              <i class='fas fa-question-circle mr-3 mt-1 text-yellow-500'></i>
+              <span
+                >Le transport vers le centre hospitalier de Challans est-il pris
+                en charge ?</span
+              >
+            </h3>
+            <p class='ml-8 text-slate-700'>
+              Oui, si votre médecin vous a prescrit un transport en taxi. Étant <a
+                href='/transport-medical-cpam/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >agréé CPAM</a
+              >, je facture directement la CPAM et votre mutuelle pour vos
+              trajets vers le centre hospitalier Loire Vendée Océan, site de
+              Challans : aucun frais à avancer si vous êtes éligible au tiers
+              payant. Pensez à votre prescription et à votre carte Vitale.
+            </p>
+          </div>
+
+          <div class='surface-inset p-6'>
+            <h3 class='mb-3 flex items-start text-lg font-bold text-slate-900'>
+              <i class='fas fa-question-circle mr-3 mt-1 text-yellow-500'></i>
+              <span
+                >Peut-on réserver un taxi de Challans vers Noirmoutier ou
+                Saint-Jean-de-Monts ?</span
+              >
+            </h3>
+            <p class='ml-8 text-slate-700'>
+              Oui. <a
+                href='/taxi-saint-jean-de-monts/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >Saint-Jean-de-Monts</a
+              > est à environ 20 minutes, <a
+                href='/taxi-saint-gilles-croix-de-vie/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >Saint-Gilles-Croix-de-Vie</a
+              > à 25 minutes et l'île de <a
+                href='/taxi-noirmoutier/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >Noirmoutier</a
+              > à environ 35 minutes par le pont. L'<a
+                href='/taxi-gare-aeroport-nantes/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >aéroport de Nantes Atlantique</a
+              > est à environ 1h de route.
+            </p>
+          </div>
+
+          <div class='surface-inset p-6'>
+            <h3 class='mb-3 flex items-start text-lg font-bold text-slate-900'>
+              <i class='fas fa-question-circle mr-3 mt-1 text-yellow-500'></i>
+              <span>Faut-il réserver à l'avance pour un taxi à Challans ?</span>
+            </h3>
+            <p class='ml-8 text-slate-700'>
+              Ma commune de stationnement est La Roche-sur-Yon, à environ 45
+              minutes : la réservation est donc recommandée, idéalement 24 à 48h
+              à l'avance pour un rendez-vous médical, un train ou un vol
+              matinal. Le service fonctionne <a
+                href='/disponibilite-24h/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >24h/24 et 7j/7</a
+              > sur réservation, week-ends et jours fériés compris.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class='py-20 bg-yellow-400 text-slate-900 text-center'>
+      <div class='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <h2 class='text-3xl font-bold mb-6'>Besoin d'un taxi à Challans ?</h2>
+        <p class='text-xl mb-8'>
+          Un appel suffit : vous parlez directement au chauffeur, sans
+          intermédiaire.
+        </p>
+        <a
+          href='tel:0633968023'
+          class='inline-block bg-slate-900 text-white px-8 py-4 rounded-full font-bold hover:bg-slate-800 transition text-lg shadow-soft-lg uppercase tracking-wider'>
+          <i class='fas fa-phone mr-2'></i> 06 33 96 80 23
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+
+  <!-- Bouton d'appel mobile -->
+  <div class='fixed bottom-5 right-5 z-50 md:hidden'>
+    <a
+      href='tel:0633968023'
+      aria-label='Appeler Taxi Anthony Gervais'
+      class='relative flex h-16 w-16 items-center justify-center rounded-full bg-green-500 text-white shadow-soft-lg transition duration-200 hover:bg-green-600 active:scale-95'>
+      <span
+        class='absolute inset-0 -z-10 rounded-full bg-green-500/60 motion-safe:animate-ping'
+      ></span>
+      <i class='fas fa-phone-alt text-2xl'></i>
+    </a>
+  </div>
+</Layout>
