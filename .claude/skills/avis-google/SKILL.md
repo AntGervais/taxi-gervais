@@ -149,14 +149,39 @@ Même logique en miroir : toute suppression doit se faire **dans les deux listes
 
 Si on te demande de supprimer l'avis négatif du JSON-LD, signale d'abord le risque décrit plus haut — une note moyenne de 5,0 sur une fiche qui contient un avis 1 étoile est vérifiable par quiconque, Google compris. Puis laisse le propriétaire décider : c'est sa fiche et son arbitrage.
 
-## Ce qu'on ne peut pas automatiser
+## Récupérer la liste des avis par programme
 
-**Il n'y a aucun moyen de récupérer la liste des avis par programme depuis ce dépôt.** Deux raisons, à connaître avant de s'y essayer :
+Distingue deux questions qu'il est facile de confondre : *est-ce possible en principe* et *est-ce possible depuis cette session*.
 
-- l'environnement d'exécution bloque `google.com` au niveau du proxy réseau, donc toute tentative de crawl échoue immédiatement ;
-- même sans ce blocage, l'API officielle Google Places ne renvoie que **5 avis** par fiche, jamais l'historique complet. Et les pages d'avis de Google Search et Maps sont rendues en JavaScript avec des protections anti-scraping : les gratter serait à la fois fragile et contraire aux conditions d'utilisation.
+### Depuis une session Claude Code sur ce dépôt : non
 
-Donc la réconciliation avec la fiche réelle est **manuelle**. Si on te demande quel avis manque, ou de vérifier que le total est juste, la seule voie fiable est de demander au propriétaire une capture ou un copier-coller de sa fiche. Ne présente jamais une liste d'avis reconstituée autrement que depuis le dépôt ou depuis ce que le propriétaire a fourni : inventer un avis client, même plausible, est un faux témoignage.
+L'environnement d'exécution applique une **liste blanche réseau restrictive**. `google.com` et `maps.google.com` répondent `403` au CONNECT du proxy, et ce n'est pas propre à Google : `example.com` est bloqué aussi, seuls quelques domaines (GitHub, registres de paquets, Anthropic) passent.
+
+Vérifié sur trois chemins indépendants, parce qu'un seul outil qui échoue ne prouve rien :
+
+| Voie | Résultat |
+|---|---|
+| WebFetch | `EGRESS_BLOCKED` |
+| `curl` | `CONNECT tunnel failed, response 403` |
+| Chromium via Playwright | `net::ERR_TUNNEL_CONNECTION_FAILED` |
+
+Le proxy confirme le motif : `connect_rejected — gateway answered 403 to CONNECT (policy denial)`.
+
+Un agent web, un navigateur piloté ou un skill de scraping **ne changent rien** : ils empruntent tous le même proxy. Inutile d'en chercher un, le blocage est en amont de l'outil. C'est un réglage de l'environnement, modifiable par le propriétaire dans sa configuration réseau — pas une fatalité.
+
+### En principe, hors de cette session : oui
+
+La bonne voie n'est pas le scraping mais l'**API Google Business Profile**, celle du propriétaire de la fiche. Contrairement à l'API Places publique — qui plafonne à **5 avis** par fiche, d'où vient la confusion — l'API du propriétaire expose l'endpoint `accounts.locations.reviews.list`, paginé, qui renvoie **tous** les avis d'une fiche que le compte authentifié administre.
+
+Anthony Gervais étant le propriétaire de la fiche, cette voie lui est ouverte. Elle demande une authentification OAuth en tant que gestionnaire et, sauf changement récent, une demande d'accès validée par Google. Vérifie ces détails dans la documentation à jour avant de t'engager : ils n'ont pas pu être confirmés depuis cette session, justement à cause du blocage réseau.
+
+Le scraping des pages d'avis de Search ou Maps reste une mauvaise idée même en dehors de cet environnement : rendu JavaScript, protections anti-bot, et contraire aux conditions d'utilisation de Google. Des services tiers payants le font, avec les mêmes réserves.
+
+### En pratique, aujourd'hui
+
+Tant que l'API n'est pas branchée, la réconciliation avec la fiche est **manuelle** : demande au propriétaire une capture ou un copier-coller.
+
+Et dans tous les cas : ne présente jamais une liste d'avis reconstituée autrement que depuis le dépôt ou depuis ce que le propriétaire a fourni. Inventer un avis client, même plausible, même pour combler un écart de comptage, est un faux témoignage.
 
 ## Les avis sans commentaire
 
