@@ -1,0 +1,666 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { Image } from "astro:assets";
+import taxiImage from "../assets/taxi-anthony-gervais-laroche-85.webp";
+
+// Communes et destinations desservies. `href` renseigné uniquement quand une
+// page dédiée existe : les autres restent des cartes simples (pas de lien mort).
+const zones = [
+  { label: "La Roche-sur-Yon", detail: "Commune de stationnement", href: "/" },
+  {
+    label: "Les Sables-d'Olonne",
+    detail: "~38 km · 30 à 40 min",
+    href: "/taxi-les-sables-d-olonne/",
+  },
+  { label: "Challans", detail: "~50 km · 45 min" },
+  {
+    label: "Noirmoutier",
+    detail: "Passage du Gois & pont",
+    href: "/taxi-noirmoutier/",
+  },
+  {
+    label: "Saint-Jean-de-Monts",
+    detail: "Littoral nord-vendéen",
+    href: "/taxi-saint-jean-de-monts/",
+  },
+  {
+    label: "Saint-Gilles-Croix-de-Vie",
+    detail: "Port & plages",
+    href: "/taxi-saint-gilles-croix-de-vie/",
+  },
+  {
+    label: "La Tranche-sur-Mer",
+    detail: "Sud-Vendée",
+    href: "/taxi-la-tranche-sur-mer/",
+  },
+  {
+    label: "Puy du Fou",
+    detail: "Les Épesses · ~75 km",
+    href: "/taxi-puy-du-fou/",
+  },
+  {
+    label: "Aéroport de Nantes",
+    detail: "Nantes Atlantique · ~1h",
+    href: "/taxi-gare-aeroport-nantes/",
+  },
+];
+
+const prestations = [
+  {
+    icon: "fas fa-heart-pulse",
+    title: "Transport médical conventionné",
+    description:
+      "Agréé CPAM : dialyse, chimiothérapie, radiothérapie, consultations et hospitalisations. Avec un bon de transport, aucune avance de frais.",
+    href: "/transport-medical-cpam/",
+    linkLabel: "Transport médical CPAM",
+  },
+  {
+    icon: "fas fa-plane-departure",
+    title: "Gare & aéroport",
+    description:
+      "Liaisons vers la gare SNCF de La Roche-sur-Yon, la gare de Nantes et l'aéroport Nantes Atlantique. Départs très matinaux acceptés.",
+    href: "/taxi-gare-aeroport-nantes/",
+    linkLabel: "Gare & aéroport de Nantes",
+  },
+  {
+    icon: "fas fa-users",
+    title: "Groupes jusqu'à 8 places",
+    description:
+      "Familles nombreuses, équipes professionnelles, mariages ou soirées : un seul véhicule spacieux avec un grand coffre pour les bagages.",
+    href: "/taxi-8-places-transport-groupe/",
+    linkLabel: "Taxi 8 places",
+  },
+  {
+    icon: "fas fa-road",
+    title: "Longue distance & rapatriement",
+    description:
+      "Panne, accident ou trajet inter-régional : intervention pour les assurances et transferts longue distance depuis toute la Vendée.",
+    href: "/taxi-rapatriement-panne-longue-distance/",
+    linkLabel: "Rapatriement & longue distance",
+  },
+];
+
+const exemples = [
+  {
+    trajet: "La Roche-sur-Yon → Nantes (gare / aéroport)",
+    prix: "à partir de 160 €",
+    href: "/taxi-nantes/",
+  },
+  {
+    trajet: "La Roche-sur-Yon → Les Sables-d'Olonne",
+    prix: "à partir de 85 €",
+    href: "/taxi-les-sables-d-olonne/",
+  },
+  {
+    trajet: "La Roche-sur-Yon → Saint-Gilles-Croix-de-Vie",
+    prix: "à partir de 95 €",
+    href: "/taxi-saint-gilles-croix-de-vie/",
+  },
+  {
+    trajet: "La Roche-sur-Yon → Puy du Fou",
+    prix: "à partir de 135 €",
+    href: "/taxi-puy-du-fou/",
+  },
+];
+---
+
+<Layout
+  title='Taxi Vendée — Chauffeur Agréé CPAM, 24h/24 | Gervais'
+  description='Chauffeur taxi indépendant en Vendée. Agréé CPAM, véhicule 8 places. La Roche-sur-Yon, Les Sables, Challans, aéroport Nantes. Réservation : 06 33 96 80 23'>
+  <script type='application/ld+json' is:inline slot='head'>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelles communes de Vendée sont desservies ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Basé à La Roche-sur-Yon, j'intervends dans tout le département : Les Sables-d'Olonne, Challans, Saint-Gilles-Croix-de-Vie, Saint-Jean-de-Monts, Noirmoutier, La Tranche-sur-Mer, Talmont-Saint-Hilaire, le Puy du Fou, ainsi que la gare et l'aéroport de Nantes. Les trajets longue distance au départ de la Vendée sont également possibles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le taxi est-il conventionné CPAM en Vendée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Taxi Anthony Gervais est agréé CPAM. Avec une prescription médicale valide et votre carte Vitale, je facture directement la CPAM et votre mutuelle : vous n'avez pas de frais à avancer si vous êtes éligible au tiers payant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il réserver à l'avance son taxi en Vendée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le service fonctionne 24h/24 et 7j/7 sur réservation. Pour un départ matinal vers l'aéroport de Nantes, un rendez-vous médical ou un trajet en pleine saison estivale, réservez 24 à 48h à l'avance. Pour les demandes de dernière minute, appelez le 06 33 96 80 23 : je fais mon maximum pour m'organiser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte un taxi en Vendée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les tarifs suivent l'arrêté préfectoral de la Vendée : prise en charge de 2,94 €, puis 1,08 €/km en tarif A (jour, retour en charge) jusqu'à 3,24 €/km en tarif D (nuit, dimanche et jours fériés, retour à vide). Exemples : La Roche-sur-Yon → Les Sables-d'Olonne à partir de 85 €, La Roche-sur-Yon → Nantes à partir de 160 €. Un devis gratuit est fourni par téléphone."
+          }
+        }
+      ]
+    }
+  </script>
+  <Navbar />
+  <main>
+    <!-- Hero Section -->
+    <section class='bg-slate-900 text-white py-20'>
+      <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <div class='max-w-3xl'>
+          <div
+            class='mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm backdrop-blur-sm'>
+            <span class='flex text-yellow-400' aria-hidden='true'>
+              <i class='fas fa-star text-xs'></i>
+              <i class='fas fa-star text-xs'></i>
+              <i class='fas fa-star text-xs'></i>
+              <i class='fas fa-star text-xs'></i>
+              <i class='fas fa-star text-xs'></i>
+            </span>
+            <span class='font-medium tabular-nums'>5,0 sur 142 avis Google</span>
+          </div>
+          <h1 class='text-4xl md:text-5xl font-bold mb-6 leading-tight'>
+            Votre Taxi en <span class='text-yellow-400'>Vendée</span> — Disponible
+            24h/24, Agréé CPAM
+          </h1>
+          <p class='text-xl text-slate-300 mb-8'>
+            Pas de plateforme, pas d'intermédiaire : vous appelez directement
+            Anthony Gervais, chauffeur de taxi indépendant basé à La
+            Roche-sur-Yon. Véhicule 8 places, transport médical conventionné et
+            déplacements dans toute la Vendée.
+          </p>
+          <div
+            class='flex flex-col items-stretch gap-3 sm:flex-row sm:items-center'>
+            <a
+              href='tel:0633968023'
+              class='shadow-brand flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-yellow-400 px-8 py-4 text-lg font-bold text-slate-900 transition duration-200 hover:bg-yellow-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]'>
+              <i class='fas fa-phone-alt'></i>
+              <span class='tabular-nums'>06 33 96 80 23</span>
+            </a>
+            <a
+              href='#contact'
+              class='flex items-center justify-center gap-2 rounded-full border border-white/25 px-8 py-4 text-lg font-semibold text-white transition duration-200 hover:border-white/50 hover:bg-white/5 active:scale-[0.98]'>
+              <i class='fas fa-calendar-check text-slate-300'></i>
+              Réserver à l'avance
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Présentation -->
+    <section class='bg-white py-20 md:py-24'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='grid items-center gap-12 md:grid-cols-2'>
+          <div>
+            <p
+              class='mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-yellow-600'>
+              Votre chauffeur
+            </p>
+            <h2 class='text-3xl font-bold text-slate-900 md:text-4xl'>
+              Un chauffeur taxi indépendant pour toute la Vendée
+            </h2>
+            <p class='mt-5 text-lg leading-relaxed text-slate-600'>
+              Je m'appelle Anthony Gervais et je suis artisan taxi, avec une
+              commune de stationnement à <strong class='text-slate-900'
+                >La Roche-sur-Yon (85)</strong
+              >. C'est moi qui réponds au téléphone, moi qui conduis, et moi qui
+              connais les routes du département — de l'A87 aux petites départementales
+              du bocage et du littoral.
+            </p>
+            <p class='mt-4 text-lg leading-relaxed text-slate-600'>
+              Cette proximité change tout : un interlocuteur unique, un prix
+              annoncé à l'avance et une réelle souplesse sur les horaires. Le
+              service est assuré <a
+                href='/disponibilite-24h/'
+                class='font-semibold text-slate-900 underline underline-offset-2 hover:text-yellow-700'
+                >24h/24 et 7j/7</a
+              > sur réservation, y compris les week-ends et jours fériés.
+            </p>
+            <ul class='mt-8 space-y-3'>
+              <li class='flex items-start gap-3 text-slate-700'>
+                <i class='fas fa-check-circle mt-1 text-yellow-500'></i>
+                <span>
+                  <strong class='text-slate-900'>Agréé CPAM</strong> pour les <a
+                    href='/transport-medical-cpam/'
+                    class='font-semibold text-slate-900 underline underline-offset-2 hover:text-yellow-700'
+                    >transports médicaux assis</a
+                  > sans avance de frais
+                </span>
+              </li>
+              <li class='flex items-start gap-3 text-slate-700'>
+                <i class='fas fa-check-circle mt-1 text-yellow-500'></i>
+                <span>
+                  <a
+                    href='/taxi-8-places-transport-groupe/'
+                    class='font-semibold text-slate-900 underline underline-offset-2 hover:text-yellow-700'
+                    >Véhicule 8 places</a
+                  > avec grand coffre, sans supplément bagages
+                </span>
+              </li>
+              <li class='flex items-start gap-3 text-slate-700'>
+                <i class='fas fa-check-circle mt-1 text-yellow-500'></i>
+                <span>
+                  <strong class='text-slate-900'>5,0 / 5 sur 142 avis</strong>
+                  Google, paiement par carte bancaire à bord
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class='w-full'>
+            <div
+              class='rounded-2xl bg-white p-5 shadow-soft-lg ring-1 ring-slate-200'>
+              <div class='mb-4 h-64 overflow-hidden rounded-xl bg-slate-100'>
+                <Image
+                  src={taxiImage}
+                  alt='Taxi Anthony Gervais, véhicule 8 places pour toute la Vendée'
+                  title='Taxi Anthony Gervais 8 places en Vendée'
+                  class='h-full w-full object-cover'
+                  loading='lazy'
+                  quality={70}
+                  widths={[320, 480, 960]}
+                  sizes='(max-width: 768px) 100vw, 480px'
+                />
+              </div>
+              <ul class='space-y-3 text-sm font-medium text-slate-800'>
+                <li class='flex items-center gap-3'>
+                  <i
+                    class='fas fa-map-marker-alt w-5 text-center text-yellow-500'
+                  ></i>
+                  Départ La Roche-sur-Yon, toute la Vendée desservie
+                </li>
+                <li class='flex items-center gap-3'>
+                  <i class='fas fa-clock w-5 text-center text-yellow-500'></i>
+                  24h/24 et 7j/7 sur réservation
+                </li>
+                <li class='flex items-center gap-3'>
+                  <i class='fas fa-users w-5 text-center text-yellow-500'></i>
+                  Jusqu'à 8 passagers dans un seul véhicule
+                </li>
+                <li class='flex items-center gap-3'>
+                  <i
+                    class='fas fa-file-invoice w-5 text-center text-yellow-500'
+                  ></i>
+                  Devis gratuit, facture sur demande
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zones desservies -->
+    <section class='bg-slate-900 py-20 text-white md:py-24'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='mb-12'>
+          <p
+            class='mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-yellow-400'>
+            Zone d'intervention
+          </p>
+          <h2 class='text-3xl font-bold md:text-4xl'>
+            Zones desservies en Vendée
+          </h2>
+          <p class='mt-5 max-w-3xl text-lg leading-relaxed text-slate-300'>
+            Du bocage au littoral, je couvre l'ensemble du département ainsi que
+            les liaisons vers Nantes. Les destinations les plus demandées
+            disposent de leur page dédiée avec distances, durées et tarifs
+            estimés.
+          </p>
+        </div>
+
+        <div class='grid gap-4 sm:grid-cols-2 lg:grid-cols-3' data-reveal>
+          {
+            zones.map((zone) =>
+              zone.href ? (
+                <a
+                  href={zone.href}
+                  class='group flex items-center justify-between gap-3 rounded-xl border border-slate-700 p-5 transition hover:border-yellow-400 hover:bg-slate-800'>
+                  <span>
+                    <span class='block font-bold'>{zone.label}</span>
+                    <span class='mt-0.5 block text-sm text-slate-400'>
+                      {zone.detail}
+                    </span>
+                  </span>
+                  <i class='fas fa-arrow-right text-xs text-yellow-400 transition-transform group-hover:translate-x-1' />
+                </a>
+              ) : (
+                <div class='rounded-xl border border-slate-700 p-5'>
+                  <span class='block font-bold'>{zone.label}</span>
+                  <span class='mt-0.5 block text-sm text-slate-400'>
+                    {zone.detail}
+                  </span>
+                </div>
+              )
+            )
+          }
+        </div>
+
+        <p class='mt-8 text-sm text-slate-400'>
+          Votre commune n'apparaît pas ? Talmont-Saint-Hilaire, Jard-sur-Mer,
+          La Faute-sur-Mer, L'Aiguillon-sur-Mer et les autres communes
+          vendéennes sont également desservies —
+          <a
+            href='tel:0633968023'
+            class='font-semibold text-yellow-400 hover:underline'
+            >appelez-moi pour vérifier vos horaires</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <!-- Prestations -->
+    <section class='bg-white py-20 md:py-24'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='mb-14'>
+          <p
+            class='mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-yellow-600'>
+            Prestations
+          </p>
+          <h2 class='text-3xl font-bold text-slate-900 md:text-4xl'>
+            Nos prestations taxi en Vendée
+          </h2>
+          <p class='mt-4 max-w-2xl text-slate-600'>
+            Quatre services, un seul numéro. Chaque prestation dispose de sa
+            page détaillée.
+          </p>
+        </div>
+
+        <div class='grid gap-6 md:grid-cols-2' data-reveal>
+          {
+            prestations.map((item) => (
+              <div class='card-accent surface surface-interactive flex h-full flex-col p-8'>
+                <span class='mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-yellow-100 text-xl text-yellow-600'>
+                  <i class={item.icon} />
+                </span>
+                <h3 class='text-xl font-bold text-slate-900'>{item.title}</h3>
+                <p class='mt-3 text-sm leading-relaxed text-slate-600'>
+                  {item.description}
+                </p>
+                <div class='mt-auto pt-6'>
+                  <a
+                    href={item.href}
+                    class='inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 transition-all hover:gap-2.5 hover:text-yellow-700'>
+                    {item.linkLabel}
+                    <i class='fas fa-arrow-right text-xs' />
+                  </a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section class='bg-slate-50 py-20 md:py-24'>
+      <div class='mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'>
+        <div class='mb-12'>
+          <p
+            class='mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-yellow-600'>
+            Tarifs
+          </p>
+          <h2 class='text-3xl font-bold text-slate-900 md:text-4xl'>
+            Tarifs taxi Vendée
+          </h2>
+          <p class='mt-4 max-w-3xl text-slate-600'>
+            Les prix des taxis sont encadrés chaque année par arrêté préfectoral
+            pour le département de la Vendée (85). Aucun frais caché : le tarif
+            annoncé sur devis est celui que vous payez.
+          </p>
+        </div>
+
+        <div class='surface overflow-hidden'>
+          <table class='w-full text-left'>
+            <thead class='bg-slate-900 text-white'>
+              <tr>
+                <th class='p-4 font-bold'>Tarif</th>
+                <th class='p-4 font-bold'>Horaires</th>
+                <th class='p-4 text-right font-bold'>Prix au km</th>
+              </tr>
+            </thead>
+            <tbody class='divide-y divide-slate-100'>
+              <tr class='bg-white'>
+                <td class='p-4'>
+                  <span class='font-bold text-slate-900'>Tarif A</span>
+                  <span class='block text-xs text-slate-500'
+                    >Retour en charge</span
+                  >
+                </td>
+                <td class='p-4 text-slate-600'>
+                  <i class='fas fa-sun mr-2 text-yellow-500'></i> Jour (7h - 19h)
+                </td>
+                <td
+                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-slate-900'
+                  >1,08 €</td
+                >
+              </tr>
+              <tr class='bg-slate-50'>
+                <td class='p-4'>
+                  <span class='font-bold text-slate-900'>Tarif B</span>
+                  <span class='block text-xs text-slate-500'
+                    >Retour en charge</span
+                  >
+                </td>
+                <td class='p-4 text-slate-600'>
+                  <i class='fas fa-moon mr-2 text-yellow-500'></i> Nuit / Dim /
+                  Fériés (19h - 7h)
+                </td>
+                <td
+                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-yellow-600'
+                  >1,62 €</td
+                >
+              </tr>
+              <tr class='bg-white'>
+                <td class='p-4'>
+                  <span class='font-bold text-slate-900'>Tarif C</span>
+                  <span class='block text-xs text-slate-500'>Retour à vide</span>
+                </td>
+                <td class='p-4 text-slate-600'>
+                  <i class='fas fa-sun mr-2 text-yellow-500'></i> Jour (7h - 19h)
+                </td>
+                <td
+                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-slate-900'
+                  >2,16 €</td
+                >
+              </tr>
+              <tr class='bg-slate-50'>
+                <td class='p-4'>
+                  <span class='font-bold text-slate-900'>Tarif D</span>
+                  <span class='block text-xs text-slate-500'>Retour à vide</span>
+                </td>
+                <td class='p-4 text-slate-600'>
+                  <i class='fas fa-moon mr-2 text-yellow-500'></i> Nuit / Dim /
+                  Fériés (19h - 7h)
+                </td>
+                <td
+                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-yellow-600'
+                  >3,24 €</td
+                >
+              </tr>
+            </tbody>
+            <tfoot class='bg-slate-100'>
+              <tr>
+                <td colspan='2' class='p-4 text-slate-700'>
+                  <i class='fas fa-flag-checkered mr-2 text-slate-500'></i>
+                  <strong>Prise en charge</strong>
+                </td>
+                <td
+                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-slate-900'
+                  >2,94 €</td
+                >
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class='mt-3 text-center text-xs italic text-slate-500'>
+          Source : Arrêté préfectoral n°DDPP-25-0033 du 28 février 2025 (Vendée)
+        </p>
+
+        <h3 class='mt-12 text-xl font-bold text-slate-900'>
+          Exemples de trajets en Vendée
+        </h3>
+        <div class='mt-5 surface overflow-hidden'>
+          <ul class='divide-y divide-slate-100'>
+            {
+              exemples.map((exemple) => (
+                <li class='flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between'>
+                  <a
+                    href={exemple.href}
+                    class='font-medium text-slate-900 underline underline-offset-2 hover:text-yellow-700'>
+                    {exemple.trajet}
+                  </a>
+                  <span class='whitespace-nowrap font-bold tabular-nums text-slate-900'>
+                    {exemple.prix}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <p class='mt-4 text-sm italic text-slate-500'>
+          Estimations pour un départ de jour depuis La Roche-sur-Yon. Le prix
+          final dépend du point de prise en charge, de l'horaire et du nombre de
+          passagers.
+          <a
+            href='/tarifs/'
+            class='font-semibold not-italic text-slate-900 underline underline-offset-2 hover:text-yellow-700'
+            >Voir la grille tarifaire complète</a
+          >.
+        </p>
+
+        <div
+          class='mt-6 flex items-start gap-3 rounded-xl bg-yellow-50 p-4 text-sm text-yellow-900 ring-1 ring-yellow-200/60'>
+          <i class='fas fa-info-circle mt-0.5 text-yellow-600'></i>
+          <p>
+            Pour le <a
+              href='/transport-medical-cpam/'
+              class='font-semibold underline underline-offset-2 hover:text-yellow-950'
+              >transport médical assis</a
+            >, aucun frais à avancer si vous disposez d'un bon de transport
+            (agréé CPAM).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class='bg-white py-20 md:py-24'>
+      <div class='mx-auto max-w-4xl px-4 sm:px-6 lg:px-8'>
+        <h2 class='mb-12 text-center text-3xl font-bold text-slate-900'>
+          Questions fréquentes sur le taxi en Vendée
+        </h2>
+        <div class='space-y-6'>
+          <div class='surface-inset p-6'>
+            <h3 class='mb-3 flex items-start text-lg font-bold text-slate-900'>
+              <i class='fas fa-question-circle mr-3 mt-1 text-yellow-500'></i>
+              <span>Quelles communes de Vendée sont desservies ?</span>
+            </h3>
+            <p class='ml-8 text-slate-700'>
+              Basé à La Roche-sur-Yon, j'intervends dans tout le département :
+              Les Sables-d'Olonne, Challans, Saint-Gilles-Croix-de-Vie,
+              Saint-Jean-de-Monts, Noirmoutier, La Tranche-sur-Mer,
+              Talmont-Saint-Hilaire, le Puy du Fou, ainsi que la <a
+                href='/taxi-gare-aeroport-nantes/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >gare et l'aéroport de Nantes</a
+              >. Les <a
+                href='/taxi-rapatriement-panne-longue-distance/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >trajets longue distance</a
+              > au départ de la Vendée sont également possibles.
+            </p>
+          </div>
+
+          <div class='surface-inset p-6'>
+            <h3 class='mb-3 flex items-start text-lg font-bold text-slate-900'>
+              <i class='fas fa-question-circle mr-3 mt-1 text-yellow-500'></i>
+              <span>Le taxi est-il conventionné CPAM en Vendée ?</span>
+            </h3>
+            <p class='ml-8 text-slate-700'>
+              Oui. Taxi Anthony Gervais est <a
+                href='/transport-medical-cpam/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >agréé CPAM</a
+              >. Avec une prescription médicale valide et votre carte Vitale, je
+              facture directement la CPAM et votre mutuelle : vous n'avez pas de
+              frais à avancer si vous êtes éligible au tiers payant.
+            </p>
+          </div>
+
+          <div class='surface-inset p-6'>
+            <h3 class='mb-3 flex items-start text-lg font-bold text-slate-900'>
+              <i class='fas fa-question-circle mr-3 mt-1 text-yellow-500'></i>
+              <span>Faut-il réserver à l'avance son taxi en Vendée ?</span>
+            </h3>
+            <p class='ml-8 text-slate-700'>
+              Le service fonctionne <a
+                href='/disponibilite-24h/'
+                class='font-semibold text-yellow-700 hover:underline'
+                >24h/24 et 7j/7</a
+              > sur réservation. Pour un départ matinal vers l'aéroport, un rendez-vous
+              médical ou un trajet en pleine saison estivale, réservez 24 à 48h à
+              l'avance. Pour les demandes de dernière minute, appelez le 06 33 96
+              80 23 : je fais mon maximum pour m'organiser.
+            </p>
+          </div>
+
+          <div class='surface-inset p-6'>
+            <h3 class='mb-3 flex items-start text-lg font-bold text-slate-900'>
+              <i class='fas fa-question-circle mr-3 mt-1 text-yellow-500'></i>
+              <span>Combien coûte un taxi en Vendée ?</span>
+            </h3>
+            <p class='ml-8 text-slate-700'>
+              Les tarifs suivent l'arrêté préfectoral de la Vendée : prise en
+              charge de 2,94 €, puis de 1,08 €/km (tarif A, jour) à 3,24 €/km
+              (tarif D, nuit et jours fériés avec retour à vide). Comptez à
+              partir de 85 € pour Les Sables-d'Olonne et 160 € pour Nantes.
+              Toute la grille est détaillée sur la page <a
+                href='/tarifs/'
+                class='font-semibold text-yellow-700 hover:underline'>tarifs</a
+              >.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Réservation -->
+    <section class='bg-slate-50 pb-4 pt-20'>
+      <div class='mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8'>
+        <h2 class='text-3xl font-bold text-slate-900 md:text-4xl'>
+          Réserver votre taxi en Vendée
+        </h2>
+        <p class='mt-4 text-lg text-slate-600'>
+          Un appel suffit : vous parlez directement au chauffeur, sans
+          intermédiaire ni frais de plateforme. Pour un trajet planifié,
+          utilisez le formulaire ci-dessous.
+        </p>
+      </div>
+    </section>
+    <Contact />
+  </main>
+  <Footer />
+
+  <!-- Bouton d'appel mobile -->
+  <div class='fixed bottom-5 right-5 z-50 md:hidden'>
+    <a
+      href='tel:0633968023'
+      aria-label='Appeler Taxi Anthony Gervais'
+      class='relative flex h-16 w-16 items-center justify-center rounded-full bg-green-500 text-white shadow-soft-lg transition duration-200 hover:bg-green-600 active:scale-95'>
+      <span
+        class='absolute inset-0 -z-10 rounded-full bg-green-500/60 motion-safe:animate-ping'
+      ></span>
+      <i class='fas fa-phone-alt text-2xl'></i>
+    </a>
+  </div>
+</Layout>
