@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-12-04T21:29:53.809Z",
+        "reason": "Agent : .card-accent dessine un liseré de marque horizontal sur toute la largeur du bord supérieur, comme le documente le CSS."
+      }
+    ]
+  }
+}
