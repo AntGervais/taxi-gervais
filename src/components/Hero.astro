@@ -2,14 +2,20 @@
 import { googleRating } from "../data/google-rating";
 import { Image } from "astro:assets";
 import heroBg from "../assets/hero-Gare_SNCF_de_La-Roche-sur-Yon.webp";
-import taxiImage from "../assets/taxi-anthony-gervais-laroche-85.webp";
+import { taxiPhoto } from "../assets/taxi-photo";
+
+const taxiPhotoSrcset = [
+  "/taxi-anthony-gervais-350.webp 350w",
+  "/taxi-anthony-gervais-700.webp 700w",
+  `${taxiPhoto.src} ${taxiPhoto.width}w`,
+].join(", ");
 ---
 
 <section
   id='accueil'
   class='relative isolate overflow-hidden bg-slate-900 text-white'>
   <!-- Fond : image + overlays pour la profondeur et la lisibilité -->
-  <div class='absolute inset-0 -z-10 grain'>
+  <div class='absolute inset-0 -z-10'>
     <Image
       src={heroBg}
       alt='Gare SNCF de La Roche-sur-Yon, point de départ du taxi Anthony Gervais'
@@ -95,15 +101,16 @@ import taxiImage from "../assets/taxi-anthony-gervais-laroche-85.webp";
           </span>
         </div>
         <div class='mb-4 h-44 overflow-hidden rounded-xl bg-slate-100'>
-          <Image
-            src={taxiImage}
-            alt='Taxi Anthony Gervais 8 places à La Roche-sur-Yon Vendée'
-            title='Taxi Anthony Gervais 8 places à La Roche-sur-Yon Vendée'
+          <img
+            src={taxiPhoto.src}
+            srcset={taxiPhotoSrcset}
+            sizes='(max-width: 27rem) calc(100vw - 5.5rem), 21.5rem'
+            width={taxiPhoto.width}
+            height={taxiPhoto.height}
+            alt={taxiPhoto.alt}
             class='h-full w-full object-cover'
             loading='lazy'
-            quality={70}
-            widths={[240, 350, 700]}
-            sizes='(max-width: 640px) 100vw, 350px'
+            decoding='async'
           />
         </div>
         <ul class='space-y-3 text-sm font-medium'>

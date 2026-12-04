@@ -10,9 +10,11 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
+import { taxiPhoto } from "../assets/taxi-photo";
+import "../styles/global.css";
 
 const { title, description, noindex = false } = Astro.props;
-import "../styles/global.css";
+const socialImageUrl = new URL(taxiPhoto.src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -93,12 +95,10 @@ import "../styles/global.css";
       content={description ||
         "Votre chauffeur de confiance à La Roche-sur-Yon. Anthony Gervais vous accompagne 7j/7 pour vos trajets privés, professionnels et médicaux (CPAM). Véhicule 8 places, déplacements Nantes, Les Sables, toute la Vendée. ☎️ 06 33 96 80 23"}
     />
-    <meta
-      property='og:image'
-      content='https://taxi-gervais-85.fr/social-image.webp'
-    />
-    <meta property='og:image:width' content='1200' />
-    <meta property='og:image:height' content='630' />
+    <meta property='og:image' content={socialImageUrl} />
+    <meta property='og:image:width' content={String(taxiPhoto.width)} />
+    <meta property='og:image:height' content={String(taxiPhoto.height)} />
+    <meta property='og:image:alt' content={taxiPhoto.alt} />
     <meta property='og:locale' content='fr_FR' />
 
     <!-- Twitter -->
@@ -110,10 +110,7 @@ import "../styles/global.css";
       content={description ||
         "Votre chauffeur de confiance à La Roche-sur-Yon. Anthony Gervais vous accompagne 7j/7 pour vos trajets privés, professionnels et médicaux (CPAM). Véhicule 8 places, déplacements Nantes, Les Sables, toute la Vendée."}
     />
-    <meta
-      property='twitter:image'
-      content='https://taxi-gervais-85.fr/social-image.webp'
-    />
+    <meta property='twitter:image' content={socialImageUrl} />
     <slot name='head' />
     <script is:inline>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches)

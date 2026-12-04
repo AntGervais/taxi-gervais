@@ -9,11 +9,25 @@ import Contact from "../components/Contact.astro";
 import GoogleReviews from "../components/GoogleReviews.astro";
 import Pricing from "../components/Pricing.astro";
 import Footer from "../components/Footer.astro";
+import { taxiPhoto } from "../assets/taxi-photo";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  primaryImageOfPage: new URL(taxiPhoto.src, Astro.site).href,
+};
 ---
 
 <Layout
   title='Taxi La Roche-sur-Yon, 24h/24, Agréé CPAM | Gervais'
   description='Taxi conventionné CPAM à La Roche-sur-Yon. Gare SNCF, aéroport de Nantes et véhicule 8 places. Réservation 24h/24 au 06 33 96 80 23.'>
+  <script
+    type='application/ld+json'
+    is:inline
+    slot='head'
+    set:html={JSON.stringify(pageSchema)}
+  />
   <script type='application/ld+json' is:inline slot='head'>
     {
       "@context": "https://schema.org",
