@@ -2,12 +2,19 @@
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import Pricing from "../components/Pricing.astro";
+import TariffTable from "../components/TariffTable.astro";
+import { formatEuros, taxiTariffs } from "../data/taxi-tariffs";
+
+const examples = [5, 10].map((distance) => ({
+  distance,
+  day: formatEuros(taxiTariffs.pickup + distance * taxiTariffs.perKilometre.C),
+  night: formatEuros(taxiTariffs.pickup + distance * taxiTariffs.perKilometre.D),
+}));
 ---
 
 <Layout
-  title='Tarifs Taxi La Roche-sur-Yon | Devis Gratuit 24h/24'
-  description='Consultez les tarifs de votre taxi à La Roche-sur-Yon. Grille tarifaire transparente, prix estimés pour Nantes, La Tranche-sur-Mer, et gares. Devis gratuit 24/24.'>
+  title='Tarifs taxi à La Roche-sur-Yon | Barème Vendée 2026'
+  description='Tarifs taxi 2026 à La Roche-sur-Yon. Grille officielle de la Vendée, prix au kilomètre de jour et de nuit, exemples de courses et estimation sur demande.'>
   <Navbar />
   <main>
     <!-- Hero Section -->
@@ -16,22 +23,22 @@ import Pricing from "../components/Pricing.astro";
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div class='max-w-3xl'>
           <h1 class='text-4xl md:text-5xl font-bold mb-6 leading-tight'>
-            Tarifs de votre taxi à <span class='text-yellow-400'
+            Tarifs taxi à <span class='text-yellow-400'
               >La Roche-sur-Yon</span
             >
           </h1>
           <p class='text-xl text-slate-300 mb-8'>
-            Vous souhaitez connaître le prix d'un taxi à La Roche-sur-Yon ? Taxi
-            Gervais vous propose une tarification transparente et réglementée
-            pour tous vos déplacements en Vendée et au-delà.
+            Consultez le barème 2026 de la Vendée et les exemples de prix
+            au départ de La Roche-sur-Yon. Pour estimer votre course, indiquez
+            votre lieu de départ, votre destination et votre horaire.
           </p>
           <a
             href='tel:0633968023'
             class='inline-flex flex-col sm:flex-row items-center gap-2 bg-yellow-400 text-slate-900 px-6 sm:px-8 py-4 rounded-full font-bold hover:bg-yellow-300 transition duration-200 hover:-translate-y-0.5 active:scale-[0.98] text-center'>
             <span class='flex items-center'>
               <i class='fas fa-calculator mr-2'></i>
-              <span class='hidden sm:inline'>Obtenir un tarif précis</span>
-              <span class='sm:hidden'>Obtenir un tarif</span>
+              <span class='hidden sm:inline'>Demander une estimation</span>
+              <span class='sm:hidden'>Estimer ma course</span>
             </span>
             <span class='whitespace-nowrap'>06 33 96 80 23</span>
           </a>
@@ -39,169 +46,82 @@ import Pricing from "../components/Pricing.astro";
       </div>
     </section>
 
-    <!-- Pricing Component Integrated here -->
-    <Pricing />
-
-    <!-- Detailed Pricing Info -->
-    <section class='py-20 bg-white'>
-      <div class='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
-        <h2 class='text-3xl font-bold text-slate-900 mb-8 text-center'>
-          Détail des Tarifs Réglementés en Vendée
+    <section class='bg-white py-16 md:py-20'>
+      <div class='mx-auto max-w-4xl px-4 sm:px-6 lg:px-8'>
+        <h2 class='text-3xl font-bold text-slate-900'>
+          Tarifs réglementés en Vendée en 2026
         </h2>
+        <p class='mb-6 mt-4 text-slate-700'>
+          La grille indique les tarifs maximums TTC de l'arrêté préfectoral.
+          Le tarif de nuit s'applique de 19 h à 7 h. Les dimanches et jours
+          fériés relèvent des tarifs B ou D toute la journée.
+        </p>
 
-        <div class='prose prose-slate max-w-none text-slate-700'>
-          <p>
-            Les tarifs des taxis sont fixés chaque année par arrêté préfectoral
-            pour le département de la Vendée (85). Ils sont composés de
-            plusieurs éléments :
+        <TariffTable />
+
+        <h3 class='mb-3 mt-10 text-xl font-bold text-slate-900'>
+          Comment le taximètre calcule le prix
+        </h3>
+        <p class='text-slate-700'>
+          Le montant tient compte de la prise en charge, de la distance et du
+          temps d'attente ou de marche lente. Le tarif A ou B correspond à un
+          retour en charge à la station. Le tarif C ou D s'applique quand le
+          taxi revient à vide.
+        </p>
+        <p class='mt-3 text-slate-700'>
+          L'arrêté prévoit un supplément de 4 € par passager à partir du
+          cinquième et de 2 € par bagage nécessitant un équipement extérieur
+          ou par valise au-delà de trois par passager.
+        </p>
+
+        <h3 class='mb-3 mt-10 text-xl font-bold text-slate-900'>
+          Exemples pour un aller simple
+        </h3>
+        <p class='mb-4 text-slate-700'>
+          Estimations avec retour à vide, prise en charge incluse, hors attente,
+          péage et suppléments. Le montant réel dépend du trajet au compteur.
+        </p>
+        <ul class='surface-inset space-y-3 p-5 text-slate-700'>
+          {
+            examples.map(({ distance, day, night }) => (
+              <li>
+                <strong>{distance} km</strong> · {day} de jour (C), {night} de nuit (D).
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class='surface-inset-warm mt-8 p-6'>
+          <h3 class='mb-3 text-lg font-bold text-yellow-900'>Trajets au départ de La Roche-sur-Yon</h3>
+          <p class='mb-3 text-sm text-yellow-950'>
+            Exemples de prix indicatifs en journée. Appelez avec vos adresses
+            exactes pour une estimation adaptée à votre trajet.
           </p>
-
-          <div class='surface overflow-hidden my-10'>
-            <table class='w-full text-left'>
-              <thead class='bg-slate-900 text-white'>
-                <tr>
-                  <th class='p-4 font-bold'>Tarif</th>
-                  <th class='p-4 font-bold'>Horaires</th>
-                  <th class='p-4 font-bold text-right'>Prix au km</th>
-                </tr>
-              </thead>
-              <tbody class='divide-y divide-slate-100'>
-                <tr class='bg-white hover:bg-slate-50 transition'>
-                  <td class='p-4'>
-                    <span class='font-bold text-slate-900'>Tarif A</span>
-                    <span class='block text-xs text-slate-500'
-                      >Retour en charge</span
-                    >
-                  </td>
-                  <td class='p-4 text-slate-600'>
-                    <i class='fas fa-sun text-yellow-500 mr-2'></i> Jour (7h - 19h)
-                  </td>
-                  <td class='p-4 text-right font-bold text-slate-900 text-lg whitespace-nowrap'
-                    >1,08 €</td
-                  >
-                </tr>
-                <tr class='bg-slate-50 hover:bg-slate-100 transition'>
-                  <td class='p-4'>
-                    <span class='font-bold text-slate-900'>Tarif B</span>
-                    <span class='block text-xs text-slate-500'
-                      >Retour en charge</span
-                    >
-                  </td>
-                  <td class='p-4 text-slate-600'>
-                    <i class='fas fa-moon text-yellow-500 mr-2'></i> Nuit / Dim /
-                    Fériés (19h - 7h)
-                  </td>
-                  <td class='p-4 text-right font-bold text-yellow-600 text-lg whitespace-nowrap'
-                    >1,62 €</td
-                  >
-                </tr>
-                <tr class='bg-white hover:bg-slate-50 transition'>
-                  <td class='p-4'>
-                    <span class='font-bold text-slate-900'>Tarif C</span>
-                    <span class='block text-xs text-slate-500'
-                      >Retour à vide</span
-                    >
-                  </td>
-                  <td class='p-4 text-slate-600'>
-                    <i class='fas fa-sun text-yellow-500 mr-2'></i> Jour (7h - 19h)
-                  </td>
-                  <td class='p-4 text-right font-bold text-slate-900 text-lg whitespace-nowrap'
-                    >2,16 €</td
-                  >
-                </tr>
-                <tr class='bg-slate-50 hover:bg-slate-100 transition'>
-                  <td class='p-4'>
-                    <span class='font-bold text-slate-900'>Tarif D</span>
-                    <span class='block text-xs text-slate-500'
-                      >Retour à vide</span
-                    >
-                  </td>
-                  <td class='p-4 text-slate-600'>
-                    <i class='fas fa-moon text-yellow-500 mr-2'></i> Nuit / Dim /
-                    Fériés (19h - 7h)
-                  </td>
-                  <td class='p-4 text-right font-bold text-yellow-600 text-lg whitespace-nowrap'
-                    >3,24 €</td
-                  >
-                </tr>
-              </tbody>
-              <tfoot class='bg-slate-100'>
-                <tr>
-                  <td colspan='2' class='p-4 text-slate-700'>
-                    <i class='fas fa-flag-checkered text-slate-500 mr-2'></i>
-                    <strong>Prise en charge</strong>
-                  </td>
-                  <td class='p-4 text-right font-bold text-slate-900 text-lg whitespace-nowrap'
-                    >2,94 €</td
-                  >
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-          <p class='text-xs text-slate-500 text-center italic mb-10'>
-            Source : Arrêté préfectoral n°DDPP-25-0033 du 28 février 2025
-            (Vendée)
-          </p>
-
-          <div class='surface-inset p-6 mb-10'>
-            <h3 class='text-lg font-bold text-slate-900 mt-0 mb-3'>
-              <i class='fas fa-info-circle text-yellow-500 mr-2'></i>Pourquoi le Tarif C s'applique-t-il ?
-            </h3>
-            <p class='text-slate-700 mb-3'>
-              Pour la plupart des courses (transfert aéroport, gare, littoral, longue distance…), le taxi vous dépose à destination puis <strong>revient à vide</strong> à son point de départ. C'est pourquoi le <strong>Tarif C</strong> (jour) ou <strong>Tarif D</strong> (nuit/dimanche/férié) s'applique.
-            </p>
-            <p class='text-slate-700 mb-0'>
-              Le <strong>Tarif A</strong> ou <strong>B</strong> (retour en charge) ne s'applique que lorsque le taxi a un passager pour le trajet retour, ce qui est rare en dehors des trajets urbains courts.
-            </p>
-          </div>
-
-          <h3 class="text-2xl font-bold text-slate-900 mb-6">Pourquoi choisir Taxi Gervais pour le prix ?</h3>
-
-          <div class="grid md:grid-cols-3 gap-6 my-8">
-            <div class="card-accent surface surface-interactive p-6">
-              <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
-                <i class="fas fa-file-invoice-dollar text-yellow-600 text-xl"></i>
-              </div>
-              <h4 class="font-bold text-slate-900 mb-2">Transparence totale</h4>
-              <p class="text-slate-600 text-sm">Pas de frais cachés, le prix annoncé sur devis est le prix payé.</p>
-            </div>
-
-            <div class="card-accent surface surface-interactive p-6">
-              <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
-                <i class="fas fa-hand-holding-medical text-yellow-600 text-xl"></i>
-              </div>
-              <h4 class="font-bold text-slate-900 mb-2">Pas d'avance de frais</h4>
-              <p class="text-slate-600 text-sm">Pour les trajets médicaux (CPAM), je pratique le tiers-payant.</p>
-            </div>
-
-            <div class="card-accent surface surface-interactive p-6">
-              <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
-                <i class="fas fa-route text-yellow-600 text-xl"></i>
-              </div>
-              <h4 class="font-bold text-slate-900 mb-2">Tarif compétitif</h4>
-              <p class="text-slate-600 text-sm">Pour les longues distances (Nantes, Paris, Bordeaux), contactez-moi pour un devis personnalisé avantageux.</p>
-            </div>
-          </div>
-
-          <div
-            class='surface-inset-warm p-6 mt-10'>
-            <h3 class='text-yellow-800 mt-0'>Exemple de prix courants :</h3>
-            <ul class='space-y-2'>
-              <li>
-                <strong>La Roche-sur-Yon → Hôpital Vendée :</strong> à partir de 10€
-              </li>
-              <li>
-                <strong>La Roche-sur-Yon → <a href='/taxi-les-sables-d-olonne/' class='text-yellow-800 hover:text-yellow-600 underline'>Les Sables-d'Olonne</a> :</strong> à partir de 85€
-              </li>
-              <li>
-                <strong>La Roche-sur-Yon → <a href='/taxi-saint-gilles-croix-de-vie/' class='text-yellow-800 hover:text-yellow-600 underline'>Saint-Gilles-Croix-de-Vie</a> :</strong> à partir de 95€
-              </li>
-              <li>
-                <strong>La Roche-sur-Yon → <a href='/taxi-puy-du-fou/' class='text-yellow-800 hover:text-yellow-600 underline'>Puy du Fou</a> :</strong> à partir de 135€
-              </li>
-            </ul>
-          </div>
+          <ul class='space-y-2 text-yellow-950'>
+            <li><strong>Centre hospitalier départemental</strong> · à partir de 10 €</li>
+            <li>
+              <a href='/taxi-les-sables-d-olonne/' class='font-semibold underline underline-offset-2'>Les Sables-d'Olonne</a>
+              · à partir de 85 €
+            </li>
+            <li>
+              <a href='/taxi-saint-gilles-croix-de-vie/' class='font-semibold underline underline-offset-2'>Saint-Gilles-Croix-de-Vie</a>
+              · à partir de 95 €
+            </li>
+            <li>
+              <a href='/taxi-puy-du-fou/' class='font-semibold underline underline-offset-2'>Puy du Fou</a>
+              · à partir de 135 €
+            </li>
+            <li>
+              <a href='/taxi-nantes/' class='font-semibold underline underline-offset-2'>Gare ou aéroport de Nantes</a>
+              · à partir de 160 €
+            </li>
+          </ul>
         </div>
+
+        <p class='mt-6 text-slate-700'>
+          Pour un trajet prescrit par votre médecin, consultez les conditions du
+          <a href='/transport-medical-cpam/' class='font-semibold underline underline-offset-2'>transport médical conventionné CPAM</a>.
+        </p>
       </div>
     </section>
 
@@ -209,7 +129,7 @@ import Pricing from "../components/Pricing.astro";
     <section class='py-20 bg-slate-50'>
       <div class='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
         <h2 class='text-3xl font-bold text-slate-900 mb-12 text-center'>
-          Questions sur les Tarifs Taxi
+          Questions sur les tarifs taxi
         </h2>
         <div class='space-y-6'>
           <div class='card-accent surface surface-interactive p-6'>
@@ -217,8 +137,8 @@ import Pricing from "../components/Pricing.astro";
               Le prix est-il le même la nuit ?
             </h3>
             <p class='text-slate-700'>
-              Non, comme tous les taxis en France, un tarif de nuit s'applique
-              entre 19h et 7h du matin, ainsi que les dimanches et jours fériés.
+              En Vendée, le tarif de nuit s'applique de 19 h à 7 h.
+              Les mêmes tarifs s'appliquent le dimanche et les jours fériés.
             </p>
           </div>
           <div class='card-accent surface surface-interactive p-6'>
@@ -250,10 +170,10 @@ import Pricing from "../components/Pricing.astro";
     <section class='py-20 bg-slate-900 text-white text-center'>
       <div class='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
         <h2 class='text-3xl font-bold mb-6'>
-          Besoin d'un taxi au meilleur prix ?
+          Une course à réserver ?
         </h2>
         <p class='text-xl text-slate-400 mb-8'>
-          Réservez votre trajet dès maintenant et profitez d'un confort premium.
+          Appelez Anthony avec votre adresse de départ, votre destination et l'heure souhaitée.
         </p>
         <a
           href='tel:0633968023'

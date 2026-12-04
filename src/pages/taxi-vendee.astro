@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
+import TariffTable from "../components/TariffTable.astro";
+import { googleRating } from "../data/google-rating";
 import { Image } from "astro:assets";
 import taxiImage from "../assets/taxi-anthony-gervais-laroche-85.webp";
 
@@ -148,7 +150,7 @@ const exemples = [
           "name": "Combien coûte un taxi en Vendée ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Les tarifs suivent l'arrêté préfectoral de la Vendée : prise en charge de 2,94 €, puis 1,08 €/km en tarif A (jour, retour en charge) jusqu'à 3,24 €/km en tarif D (nuit, dimanche et jours fériés, retour à vide). Exemples : La Roche-sur-Yon → Les Sables-d'Olonne à partir de 85 €, La Roche-sur-Yon → Nantes à partir de 160 €. Un devis gratuit est fourni par téléphone."
+            "text": "Le tarif au compteur dépend de la distance, de l'horaire et des conditions de retour à la station. La grille préfectorale 2026 est indiquée sur cette page. Exemples : La Roche-sur-Yon → Les Sables-d'Olonne à partir de 85 €, La Roche-sur-Yon → Nantes à partir de 160 €. Un devis gratuit est fourni par téléphone."
           }
         }
       ]
@@ -169,7 +171,7 @@ const exemples = [
               <i class='fas fa-star text-xs'></i>
               <i class='fas fa-star text-xs'></i>
             </span>
-            <span class='font-medium tabular-nums'>5,0 sur 144 avis Google</span>
+            <span class='font-medium tabular-nums'>{googleRating.score} sur {googleRating.reviewCount} avis Google</span>
           </div>
           <h1 class='text-4xl md:text-5xl font-bold mb-6 leading-tight'>
             Votre Taxi en <span class='text-yellow-400'>Vendée</span>, disponible
@@ -253,7 +255,7 @@ const exemples = [
               <li class='flex items-start gap-3 text-slate-700'>
                 <i class='fas fa-check-circle mt-1 text-yellow-500'></i>
                 <span>
-                  <strong class='text-slate-900'>5,0 / 5 sur 144 avis</strong>
+                  <strong class='text-slate-900'>{googleRating.score} / 5 sur {googleRating.reviewCount} avis</strong>
                   Google, paiement par carte bancaire à bord
                 </span>
               </li>
@@ -418,97 +420,13 @@ const exemples = [
           </h2>
           <p class='mt-4 max-w-3xl text-slate-600'>
             Les prix des taxis sont encadrés chaque année par arrêté préfectoral
-            pour le département de la Vendée (85). Aucun frais caché : le tarif
-            annoncé sur devis est celui que vous payez.
+            pour le département de la Vendée (85). Les montants ci-dessous
+            sont les tarifs maximums de l'arrêté. Le tarif de nuit s'applique
+            de 19 h à 7 h.
           </p>
         </div>
 
-        <div class='surface overflow-hidden'>
-          <table class='w-full text-left'>
-            <thead class='bg-slate-900 text-white'>
-              <tr>
-                <th class='p-4 font-bold'>Tarif</th>
-                <th class='p-4 font-bold'>Horaires</th>
-                <th class='p-4 text-right font-bold'>Prix au km</th>
-              </tr>
-            </thead>
-            <tbody class='divide-y divide-slate-100'>
-              <tr class='bg-white'>
-                <td class='p-4'>
-                  <span class='font-bold text-slate-900'>Tarif A</span>
-                  <span class='block text-xs text-slate-500'
-                    >Retour en charge</span
-                  >
-                </td>
-                <td class='p-4 text-slate-600'>
-                  <i class='fas fa-sun mr-2 text-yellow-500'></i> Jour (7h - 19h)
-                </td>
-                <td
-                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-slate-900'
-                  >1,08 €</td
-                >
-              </tr>
-              <tr class='bg-slate-50'>
-                <td class='p-4'>
-                  <span class='font-bold text-slate-900'>Tarif B</span>
-                  <span class='block text-xs text-slate-500'
-                    >Retour en charge</span
-                  >
-                </td>
-                <td class='p-4 text-slate-600'>
-                  <i class='fas fa-moon mr-2 text-yellow-500'></i> Nuit / Dim /
-                  Fériés (19h - 7h)
-                </td>
-                <td
-                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-yellow-600'
-                  >1,62 €</td
-                >
-              </tr>
-              <tr class='bg-white'>
-                <td class='p-4'>
-                  <span class='font-bold text-slate-900'>Tarif C</span>
-                  <span class='block text-xs text-slate-500'>Retour à vide</span>
-                </td>
-                <td class='p-4 text-slate-600'>
-                  <i class='fas fa-sun mr-2 text-yellow-500'></i> Jour (7h - 19h)
-                </td>
-                <td
-                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-slate-900'
-                  >2,16 €</td
-                >
-              </tr>
-              <tr class='bg-slate-50'>
-                <td class='p-4'>
-                  <span class='font-bold text-slate-900'>Tarif D</span>
-                  <span class='block text-xs text-slate-500'>Retour à vide</span>
-                </td>
-                <td class='p-4 text-slate-600'>
-                  <i class='fas fa-moon mr-2 text-yellow-500'></i> Nuit / Dim /
-                  Fériés (19h - 7h)
-                </td>
-                <td
-                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-yellow-600'
-                  >3,24 €</td
-                >
-              </tr>
-            </tbody>
-            <tfoot class='bg-slate-100'>
-              <tr>
-                <td colspan='2' class='p-4 text-slate-700'>
-                  <i class='fas fa-flag-checkered mr-2 text-slate-500'></i>
-                  <strong>Prise en charge</strong>
-                </td>
-                <td
-                  class='whitespace-nowrap p-4 text-right text-lg font-bold text-slate-900'
-                  >2,94 €</td
-                >
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        <p class='mt-3 text-center text-xs italic text-slate-500'>
-          Source : Arrêté préfectoral n°DDPP-25-0033 du 28 février 2025 (Vendée)
-        </p>
+        <TariffTable />
 
         <h3 class='mt-12 text-xl font-bold text-slate-900'>
           Exemples de trajets en Vendée
@@ -624,10 +542,9 @@ const exemples = [
               <span>Combien coûte un taxi en Vendée ?</span>
             </h3>
             <p class='ml-8 text-slate-700'>
-              Les tarifs suivent l'arrêté préfectoral de la Vendée : prise en
-              charge de 2,94 €, puis de 1,08 €/km (tarif A, jour) à 3,24 €/km
-              (tarif D, nuit et jours fériés avec retour à vide). Comptez à
-              partir de 85 € pour Les Sables-d'Olonne et 160 € pour Nantes.
+              Le tarif au compteur dépend de la distance, de l'horaire et des
+              conditions de retour à la station. Comptez à partir de 85 € pour
+              Les Sables-d'Olonne et 160 € pour Nantes.
               Toute la grille est détaillée sur la page <a
                 href='/tarifs/'
                 class='font-semibold text-yellow-700 hover:underline'>tarifs</a

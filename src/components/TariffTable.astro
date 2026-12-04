@@ -1,0 +1,60 @@
+---
+import { formatEuros, taxiTariffs } from "../data/taxi-tariffs";
+
+const rates = [
+  { code: "A", period: "Jour", returnTrip: "Retour en charge" },
+  { code: "B", period: "Nuit, dimanche et jours fériés", returnTrip: "Retour en charge" },
+  { code: "C", period: "Jour", returnTrip: "Retour à vide" },
+  { code: "D", period: "Nuit, dimanche et jours fériés", returnTrip: "Retour à vide" },
+] as const;
+---
+
+<div class='surface overflow-hidden'>
+  <table class='w-full text-left text-sm sm:text-base'>
+    <caption class='sr-only'>Tarifs maximaux des taxis en Vendée en 2026</caption>
+    <thead class='bg-slate-900 text-white'>
+      <tr>
+        <th scope='col' class='px-3 py-4 sm:px-4'>Tarif</th>
+        <th scope='col' class='px-3 py-4 sm:px-4'>Conditions</th>
+        <th scope='col' class='px-3 py-4 text-right sm:px-4'>TTC/km</th>
+      </tr>
+    </thead>
+    <tbody class='divide-y divide-slate-100'>
+      {
+        rates.map(({ code, period, returnTrip }) => (
+          <tr class='even:bg-slate-50'>
+            <th scope='row' class='whitespace-nowrap px-3 py-4 text-slate-900 sm:px-4'>Tarif {code}</th>
+            <td class='px-3 py-4 text-slate-700 sm:px-4'>
+              {period}
+              <span class='block text-sm text-slate-600'>{returnTrip}</span>
+            </td>
+            <td class='whitespace-nowrap px-3 py-4 text-right font-bold text-slate-900 sm:px-4'>
+              {formatEuros(taxiTariffs.perKilometre[code])}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+    <tfoot class='divide-y divide-slate-200 bg-slate-100 text-slate-900'>
+      <tr>
+        <th scope='row' colspan='2' class='px-3 py-4 sm:px-4'>Prise en charge</th>
+        <td class='whitespace-nowrap px-3 py-4 text-right font-bold sm:px-4'>{formatEuros(taxiTariffs.pickup)}</td>
+      </tr>
+      <tr>
+        <th scope='row' colspan='2' class='px-3 py-4 sm:px-4'>Minimum par course, suppléments inclus</th>
+        <td class='whitespace-nowrap px-3 py-4 text-right font-bold sm:px-4'>{formatEuros(taxiTariffs.minimum)}</td>
+      </tr>
+      <tr>
+        <th scope='row' colspan='2' class='px-3 py-4 sm:px-4'>Attente ou marche lente</th>
+        <td class='whitespace-nowrap px-3 py-4 text-right font-bold sm:px-4'>{formatEuros(taxiTariffs.hourly)}/h</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<p class='mt-3 text-center text-sm text-slate-600'>
+  <a
+    href='https://www.lctaxilesables.fr/arrete-prefectoral-taxis-vendee-2026.pdf'
+    class='underline underline-offset-2 hover:text-slate-900'>
+    Arrêté préfectoral APDDPP-26-0033 du 11 février 2026 (PDF)
+  </a>
+</p>

@@ -1,4 +1,6 @@
 ---
+import { googleRating } from "../data/google-rating";
+
 const reviews = [
   {
     author: "POIREAUD Camille",
@@ -879,7 +881,7 @@ const writeReviewLink =
       </div>
       <div
         class='inline-flex flex-shrink-0 items-center gap-3 self-start rounded-full bg-slate-50 px-5 py-2.5 ring-1 ring-slate-200 md:self-auto'>
-        <span class='text-2xl font-bold tabular-nums text-slate-900'>5,0</span>
+        <span class='text-2xl font-bold tabular-nums text-slate-900'>{googleRating.score}</span>
         <span class='flex gap-0.5 text-sm text-yellow-400' aria-hidden='true'>
           <i class='fas fa-star'></i>
           <i class='fas fa-star'></i>
@@ -889,7 +891,7 @@ const writeReviewLink =
         </span>
         <span class='border-l border-slate-300 pl-3 text-left text-sm text-slate-600'>
           <span class='block font-semibold'
-            ><span class='tabular-nums'>144</span> avis</span
+            ><span class='tabular-nums'>{googleRating.reviewCount}</span> avis</span
           >
           <span class='flex items-center gap-1 text-xs text-slate-500'
             ><i class='fab fa-google'></i> Google</span
