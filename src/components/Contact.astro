@@ -214,8 +214,8 @@ const errorClass = "mt-1 hidden text-sm text-red-600";
               if (dateField?.value) validateField(dateField);
             };
             dateField?.addEventListener("change", verifierDate);
-            chargerConges().then((liste) => {
-              conges = liste;
+            chargerConges().then((etat) => {
+              conges = etat.conges;
               verifierDate();
             });
 

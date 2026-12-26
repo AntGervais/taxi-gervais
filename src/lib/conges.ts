@@ -7,6 +7,15 @@ export interface Conge {
   fin: string;
 }
 
+export interface EtatConges {
+  conges: Conge[];
+  /** Nombre de jours d'annonce avant un congé (0 : seulement pendant). */
+  joursAnnonce: number;
+}
+
+export const JOURS_ANNONCE_DEFAUT = 14;
+export const JOURS_ANNONCE_MAX = 365;
+
 const formatParis = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Europe/Paris",
   year: "numeric",

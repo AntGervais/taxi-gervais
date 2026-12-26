@@ -1,19 +1,49 @@
-import { ajouterJours, aujourdhui, estDateValide } from "../../src/lib/conges";
+import {
+  ajouterJours,
+  aujourdhui,
+  estDateValide,
+  JOURS_ANNONCE_MAX,
+  type Conge,
+} from "../../src/lib/conges";
 import { json, verifierAcces } from "../lib/auth";
-import { enregistrerConges, lireConges } from "../lib/stockage";
+import {
+  enregistrerConges,
+  enregistrerJoursAnnonce,
+  lireEtat,
+} from "../lib/stockage";
 
 export default async (req: Request) => {
   const refus = await verifierAcces(req);
   if (refus) return refus;
 
-  const conges = await lireConges();
-  if (req.method === "GET") return json(conges);
+  const etat = await lireEtat();
+  if (req.method === "GET") return json(etat);
+
+  const enregistrer = async (conges: Conge[]) =>
+    json({ ...etat, conges: await enregistrerConges(conges) });
 
   const corps = await req.json().catch(() => null);
+
+  if (req.method === "PUT") {
+    const joursAnnonce: unknown = corps?.joursAnnonce;
+    if (
+      typeof joursAnnonce !== "number" ||
+      !Number.isInteger(joursAnnonce) ||
+      joursAnnonce < 0 ||
+      joursAnnonce > JOURS_ANNONCE_MAX
+    )
+      return json(
+        { erreur: `Indiquez un nombre de jours entre 0 et ${JOURS_ANNONCE_MAX}.` },
+        400
+      );
+    await enregistrerJoursAnnonce(joursAnnonce);
+    return json({ ...etat, joursAnnonce });
+  }
+
   const debut: unknown = corps?.debut;
 
   if (req.method === "DELETE")
-    return json(await enregistrerConges(conges.filter((c) => c.debut !== debut)));
+    return enregistrer(etat.conges.filter((c) => c.debut !== debut));
 
   const fin: unknown = corps?.fin;
   if (!estDateValide(debut) || !estDateValide(fin))
@@ -25,10 +55,10 @@ export default async (req: Request) => {
   if (fin > ajouterJours(debut, 366))
     return json({ erreur: "Un congé ne peut pas dépasser un an." }, 400);
 
-  return json(await enregistrerConges([...conges, { debut, fin }]));
+  return enregistrer([...etat.conges, { debut, fin }]);
 };
 
 export const config = {
   path: "/api/admin/conges",
-  method: ["GET", "POST", "DELETE"],
+  method: ["GET", "POST", "PUT", "DELETE"],
 };

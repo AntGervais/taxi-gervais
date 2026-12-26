@@ -20,8 +20,6 @@
   } from "../lib/conges";
   import { chargerConges } from "../lib/conges-client";
 
-  const JOURS_ANNONCE = 30;
-
   const annoncer = (titre: string, texte: string) => {
     const bandeau = document.getElementById("bandeau-conges")!;
     const fort = document.createElement("strong");
@@ -63,7 +61,7 @@
       });
   };
 
-  chargerConges().then((conges) => {
+  chargerConges().then(({ conges, joursAnnonce }) => {
     const jour = aujourdhui();
     const enCours = congeLe(conges, jour);
 
@@ -80,7 +78,7 @@
       return;
     }
 
-    const limite = ajouterJours(jour, JOURS_ANNONCE);
+    const limite = ajouterJours(jour, joursAnnonce);
     const prochain = conges.find((c) => c.debut > jour && c.debut <= limite);
     if (prochain)
       annoncer(
