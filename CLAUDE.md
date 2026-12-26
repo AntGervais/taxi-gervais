@@ -22,6 +22,8 @@ npm run preview  # Preview production build locally
 - `src/layouts/Layout.astro` - Base HTML layout with SEO meta tags, Open Graph, and schema.org structured data
 - `src/pages/index.astro` - Main landing page composing all sections
 - `src/pages/success.astro` - Contact form success confirmation page
+- `src/pages/admin.astro` - Admin page (Google sign-in) to manage holiday dates (see README)
+- `src/lib/conges.ts` - Holiday date logic shared by the site and `netlify/functions/`
 - `src/styles/global.css` - Imports Tailwind and Font Awesome
 
 **Components** (all in `src/components/`):

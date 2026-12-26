@@ -1,0 +1,91 @@
+---
+// Bandeau masqué par défaut, rempli dans le navigateur à partir de /api/conges :
+// les congés s'affichent et disparaissent sans redéployer le site.
+---
+
+<div
+  id='bandeau-conges'
+  role='status'
+  hidden
+  class='bg-yellow-400 px-4 py-3 text-center text-sm font-medium text-slate-900 sm:text-base'>
+</div>
+
+<script>
+  import {
+    ajouterJours,
+    aujourdhui,
+    congeLe,
+    formaterDate,
+    formaterPeriode,
+  } from "../lib/conges";
+  import { chargerConges } from "../lib/conges-client";
+
+  const JOURS_ANNONCE = 30;
+
+  const annoncer = (titre: string, texte: string) => {
+    const bandeau = document.getElementById("bandeau-conges")!;
+    const fort = document.createElement("strong");
+    fort.textContent = titre;
+    const lien = document.createElement("a");
+    // Les pages sans formulaire renvoient vers celui de l'accueil
+    lien.href = document.getElementById("contact") ? "#contact" : "/#contact";
+    lien.className = "underline underline-offset-2";
+    lien.textContent = "Réserver par écrit";
+    bandeau.replaceChildren(fort, ` ${texte} `, lien);
+    bandeau.hidden = false;
+  };
+
+  const desactiverAppels = (retour: string) => {
+    document
+      .querySelectorAll<HTMLAnchorElement>("a[href^='tel:']")
+      .forEach((lien) => {
+        // Bouton flottant mobile : uniquement une icône, on le retire
+        if (!lien.textContent?.trim()) {
+          lien.style.display = "none";
+          return;
+        }
+        lien.removeAttribute("href");
+        lien.style.pointerEvents = "none";
+
+        const icone = lien.querySelector("i");
+        if (!icone) return; // Lien dans une phrase : le texte reste, sans appel
+        const libelle = document.createElement("span");
+        libelle.className = "inline-flex items-center gap-2 whitespace-nowrap";
+        const calendrier = document.createElement("i");
+        calendrier.className = "fas fa-calendar-alt";
+        const texte = document.createElement("span");
+        // Barre de navigation : icône seule sur tablette, faute de place
+        if (lien.closest("nav")) texte.className = "hidden lg:inline";
+        texte.textContent = `Retour le ${retour}`;
+        libelle.append(calendrier, texte);
+        lien.replaceChildren(libelle);
+        lien.style.opacity = "0.75";
+      });
+  };
+
+  chargerConges().then((conges) => {
+    const jour = aujourdhui();
+    const enCours = congeLe(conges, jour);
+
+    if (enCours) {
+      const retour = formaterDate(ajouterJours(enCours.fin, 1));
+      annoncer(
+        "Taxi Gervais est en congé.",
+        `Retour le ${retour}. Merci de ne pas appeler d'ici là.`
+      );
+      desactiverAppels(retour);
+      document
+        .querySelectorAll<HTMLElement>("[data-masquer-en-conge]")
+        .forEach((el) => (el.style.display = "none"));
+      return;
+    }
+
+    const limite = ajouterJours(jour, JOURS_ANNONCE);
+    const prochain = conges.find((c) => c.debut > jour && c.debut <= limite);
+    if (prochain)
+      annoncer(
+        `En congé ${formaterPeriode(prochain)}.`,
+        "Pas de course à ces dates."
+      );
+  });
+</script>

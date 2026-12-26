@@ -21,5 +21,5 @@ export default defineConfig({
     }
   },
 
-  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/success/' })]
+  integrations: [sitemap({ filter: (page) => !['/success/', '/admin/'].includes(new URL(page).pathname) })]
 });

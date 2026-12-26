@@ -17,7 +17,7 @@ const errorClass = "mt-1 hidden text-sm text-red-600";
 
       <div class='p-6 sm:p-8'>
         <div class='mb-8 text-center'>
-          <p class='mb-4 text-slate-500'>
+          <p class='mb-4 text-slate-500' data-masquer-en-conge>
             Pour une réponse immédiate, privilégiez l'appel :
           </p>
           <a
@@ -147,16 +147,21 @@ const errorClass = "mt-1 hidden text-sm text-red-600";
         </form>
 
         <script>
+          import { congeLe, formaterPeriode, type Conge } from "../lib/conges";
+          import { chargerConges } from "../lib/conges-client";
+
           type Rule = (value: string) => boolean;
 
           const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           const phoneRe = /^[+0-9\s().-]{10,}$/;
 
+          let conges: Conge[] = [];
+
           const rules: Record<string, Rule> = {
             nom: (v) => v.trim().length >= 2,
             telephone: (v) => phoneRe.test(v.trim()),
             email: (v) => emailRe.test(v.trim()),
-            date: (v) => v.trim() !== "",
+            date: (v) => v.trim() !== "" && !congeLe(conges, v),
             heure: (v) => v.trim() !== "",
             trajet: (v) => v.trim().length >= 3,
           };
@@ -176,6 +181,14 @@ const errorClass = "mt-1 hidden text-sm text-red-600";
               const rule = rules[field.name];
               if (!rule) return true;
               const valid = rule(field.value);
+              if (field.name === "date") {
+                const conge = congeLe(conges, field.value);
+                const error = document.getElementById("date-error");
+                if (error)
+                  error.textContent = conge
+                    ? `Taxi Gervais est en congé ${formaterPeriode(conge)}. Choisissez une autre date.`
+                    : "Choisissez une date.";
+              }
               setError(field, !valid);
               return valid;
             };
@@ -193,6 +206,17 @@ const errorClass = "mt-1 hidden text-sm text-red-600";
               field.addEventListener("blur", () => {
                 if (field.value.trim() !== "") validateField(field);
               });
+            });
+
+            // Signale un jour de congé dès que la date est choisie
+            const dateField = fields.find((field) => field.name === "date");
+            const verifierDate = () => {
+              if (dateField?.value) validateField(dateField);
+            };
+            dateField?.addEventListener("change", verifierDate);
+            chargerConges().then((liste) => {
+              conges = liste;
+              verifierDate();
             });
 
             form.addEventListener("submit", (e) => {

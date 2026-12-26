@@ -1,0 +1,194 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const fieldClass =
+  "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base outline-none transition focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/60";
+const labelClass = "mb-1 block text-sm font-medium text-slate-700";
+const buttonClass =
+  "w-full rounded-lg bg-yellow-400 py-3.5 font-bold text-slate-900 transition hover:bg-yellow-300 active:scale-[0.99] disabled:opacity-60";
+---
+
+<Layout title='Mes congés | Taxi Anthony Gervais' noindex bandeauConges={false}>
+  <main class='min-h-dvh bg-slate-50 px-4 py-10'>
+    <div class='mx-auto max-w-md'>
+      <h1 class='mb-6 text-2xl font-bold text-slate-900'>Mes congés</h1>
+
+      <p
+        id='message'
+        role='alert'
+        hidden
+        class='mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700'>
+      </p>
+
+      <div id='connexion' hidden class='surface p-6'>
+        <button
+          type='button'
+          id='google'
+          class='flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white py-3.5 font-bold text-slate-900 transition hover:bg-slate-50 active:scale-[0.99] disabled:opacity-60'>
+          <i class='fab fa-google'></i>
+          Se connecter avec Google
+        </button>
+      </div>
+
+      <div id='gestion' hidden class='space-y-6'>
+        <form id='ajout' class='surface space-y-5 p-6'>
+          <div>
+            <label for='debut' class={labelClass}>Premier jour de congé</label>
+            <input type='date' id='debut' required class={fieldClass} />
+          </div>
+          <div>
+            <label for='fin' class={labelClass}>Dernier jour de congé</label>
+            <input type='date' id='fin' required class={fieldClass} />
+          </div>
+          <button type='submit' class={buttonClass}>Ajouter ce congé</button>
+        </form>
+
+        <section class='surface p-6'>
+          <h2 class='text-lg font-bold text-slate-900'>Congés prévus</h2>
+          <p id='vide' class='mt-2 text-slate-600'>Aucun congé prévu.</p>
+          <ul id='liste' class='mt-2 divide-y divide-slate-200'></ul>
+        </section>
+
+        <p class='text-sm text-slate-600'>
+          Le site se met à jour en une minute environ. Un congé est annoncé
+          30 jours avant. Pendant le congé, les boutons d'appel sont désactivés.
+        </p>
+        <div class='flex justify-between text-sm font-medium text-slate-700'>
+          <a href='/' class='underline underline-offset-2'>Voir le site</a>
+          <button
+            type='button'
+            id='deconnexion'
+            class='underline underline-offset-2'>Se déconnecter</button
+          >
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { aujourdhui, formaterPeriode, type Conge } from "../lib/conges";
+
+  const $ = <T extends HTMLElement>(id: string) =>
+    document.getElementById(id) as T;
+  const connexion = $("connexion");
+  const google = $<HTMLButtonElement>("google");
+  const gestion = $("gestion");
+  const ajout = $<HTMLFormElement>("ajout");
+  const debut = $<HTMLInputElement>("debut");
+  const fin = $<HTMLInputElement>("fin");
+  const message = $("message");
+
+  const afficherMessage = (texte = "") => {
+    message.textContent = texte;
+    message.hidden = !texte;
+  };
+
+  const afficherConnexion = () => {
+    gestion.hidden = true;
+    connexion.hidden = false;
+  };
+
+  /** Renvoie la réponse, ou null après avoir affiché l'erreur. */
+  async function appeler(chemin: string, method: string, corps?: object) {
+    afficherMessage();
+    try {
+      const r = await fetch(`/api/${chemin}`, {
+        method,
+        headers: corps && { "Content-Type": "application/json" },
+        body: corps && JSON.stringify(corps),
+      });
+      if (r.ok) return await r.json();
+      const { erreur } = await r.json();
+      if (r.status === 401 || r.status === 403) afficherConnexion();
+      // À l'ouverture de la page, ne pas être connecté est normal
+      if (r.status === 401 && method === "GET") return null;
+      afficherMessage(erreur ?? "La connexion a échoué. Réessayez.");
+    } catch {
+      afficherMessage("Le service ne répond pas. Réessayez dans un instant.");
+    }
+    return null;
+  }
+
+  function afficherConges(conges: Conge[]) {
+    connexion.hidden = true;
+    gestion.hidden = false;
+    $("vide").hidden = conges.length > 0;
+    $("liste").replaceChildren(
+      ...conges.map((conge) => {
+        const periode = formaterPeriode(conge);
+        const li = document.createElement("li");
+        li.className = "flex items-center justify-between gap-4 py-3";
+        const texte = document.createElement("span");
+        texte.className = "font-medium text-slate-900";
+        texte.textContent = periode[0].toUpperCase() + periode.slice(1);
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.className =
+          "shrink-0 rounded-lg px-3 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50";
+        bouton.textContent = "Supprimer";
+        bouton.setAttribute("aria-label", `Supprimer le congé ${periode}`);
+        bouton.addEventListener("click", async () => {
+          if (!confirm(`Supprimer le congé ${periode} ?`)) return;
+          bouton.disabled = true;
+          const liste = await appeler("admin/conges", "DELETE", { debut: conge.debut });
+          if (liste) afficherConges(liste);
+          bouton.disabled = false;
+        });
+        li.append(texte, bouton);
+        return li;
+      })
+    );
+  }
+
+  async function charger() {
+    const conges = await appeler("admin/conges", "GET");
+    if (conges) afficherConges(conges);
+    // Une panne au chargement laisse au moins le formulaire de connexion
+    else if (gestion.hidden) afficherConnexion();
+  }
+
+  google.addEventListener("click", async () => {
+    google.disabled = true;
+    const reponse = await appeler("auth/sign-in/social", "POST", {
+      provider: "google",
+      callbackURL: "/admin/",
+      errorCallbackURL: "/admin/",
+    });
+    if (reponse?.url) location.href = reponse.url;
+    else google.disabled = false;
+  });
+
+  ajout.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bouton = ajout.querySelector("button")!;
+    bouton.disabled = true;
+    const liste = await appeler("admin/conges", "POST", {
+      debut: debut.value,
+      fin: fin.value,
+    });
+    if (liste) {
+      ajout.reset();
+      fin.min = aujourdhui();
+      afficherConges(liste);
+    }
+    bouton.disabled = false;
+  });
+
+  debut.min = fin.min = aujourdhui();
+  debut.addEventListener("change", () => {
+    fin.min = debut.value || aujourdhui();
+    if (!fin.value || fin.value < debut.value) fin.value = debut.value;
+  });
+
+  $("deconnexion").addEventListener("click", async () => {
+    if (await appeler("auth/sign-out", "POST", {})) afficherConnexion();
+  });
+
+  // Google ou Better Auth renvoie ici avec ?error=… si la connexion échoue
+  const echec = new URLSearchParams(location.search).has("error");
+  if (echec) history.replaceState(null, "", location.pathname);
+  charger().then(() => {
+    if (echec) afficherMessage("La connexion avec Google a échoué. Réessayez.");
+  });
+</script>

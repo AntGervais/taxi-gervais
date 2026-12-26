@@ -3,6 +3,7 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  bandeauConges?: boolean;
 }
 
 import "@fontsource/inter/400.css";
@@ -10,10 +11,16 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
+import BandeauConges from "../components/BandeauConges.astro";
 import { taxiPhoto } from "../assets/taxi-photo";
 import "../styles/global.css";
 
-const { title, description, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  noindex = false,
+  bandeauConges = true,
+} = Astro.props;
 const socialImageUrl = new URL(taxiPhoto.src, Astro.site).href;
 ---
 
@@ -126,6 +133,7 @@ const socialImageUrl = new URL(taxiPhoto.src, Astro.site).href;
     <noscript><link rel='stylesheet' href='/css/fontawesome.css' /></noscript>
   </head>
   <body class='bg-slate-900 text-slate-800 font-sans antialiased'>
+    {bandeauConges && <BandeauConges />}
     <slot />
     <script>
       const groups = document.querySelectorAll("[data-reveal]");
