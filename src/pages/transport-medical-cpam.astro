@@ -1,12 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title='Transport Médical Conventionné CPAM La Roche-sur-Yon - Taxi Gervais'
-  description="Taxi conventionné CPAM à La Roche-sur-Yon. Pas d'avance de frais pour vos transports médicaux éligibles. Tiers payant accepté pour consultations, examens et traitements.">
+  title="Taxi conventionné CPAM à La Roche-sur-Yon | Gervais"
+  description="Transport médical en taxi conventionné à La Roche-sur-Yon : consultations, dialyse, chimiothérapie. Sans avance de frais sur prescription, si vous êtes éligible.">
   <script type='application/ld+json' slot='head'>
     {
       "@context": "https://schema.org",
@@ -45,6 +46,7 @@ import Footer from "../components/Footer.astro";
     <section
       class='bg-slate-900 text-white py-20'>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <div
             class='inline-block bg-yellow-400 text-slate-900 px-4 py-2 rounded-full text-sm font-bold mb-6'>
@@ -52,10 +54,10 @@ import Footer from "../components/Footer.astro";
             Service Conventionné CPAM
           </div>
           <h1 class='text-4xl md:text-5xl font-bold mb-6 leading-tight'>
-            Transport Médical Conventionné CPAM
+            Taxi conventionné CPAM à La Roche-sur-Yon
           </h1>
           <p class='text-xl text-slate-300 mb-8'>
-            Taxi conventionné à La Roche-sur-Yon. Avec une prescription médicale
+            Votre transport médical assis en taxi. Avec une prescription médicale
             valide, vous voyagez sans avance de frais : je facture directement
             votre CPAM et mutuelle.
           </p>

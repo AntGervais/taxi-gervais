@@ -6,18 +6,19 @@ interface Props {
   bandeauConges?: boolean;
 }
 
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
-import "@fontsource/inter/800.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/inter/latin-800.css";
 import BandeauConges from "../components/BandeauConges.astro";
 import { taxiPhoto } from "../assets/taxi-photo";
+import { donneesStructurees, jsonLd } from "../lib/seo";
 import "../styles/global.css";
 
 const {
   title,
-  description,
+  description = "Taxi conventionné CPAM à La Roche-sur-Yon. Anthony Gervais vous accompagne en Vendée et à Nantes, 7j/7 sur réservation, avec un véhicule 8 places.",
   noindex = false,
   bandeauConges = true,
 } = Astro.props;
@@ -38,86 +39,37 @@ const socialImageUrl = new URL(taxiPhoto.src, Astro.site).href;
     <meta name='generator' content={Astro.generator} />
     <title>{title}</title>
     {noindex && <meta name='robots' content='noindex' />}
-    <meta
-      name='description'
-      content={description ||
-        "Votre chauffeur de confiance à La Roche-sur-Yon. Anthony Gervais vous accompagne 7j/7 pour vos trajets privés, professionnels et médicaux (CPAM). Véhicule 8 places, déplacements Nantes, Les Sables, toute la Vendée. ☎️ 06 33 96 80 23"}
-    />
+    <meta name='description' content={description} />
     <link rel='canonical' href={new URL(Astro.url.pathname, Astro.site)} />
 
-    <script type='application/ld+json' is:inline>
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Taxi Anthony Gervais",
-        "image": "https://taxi-gervais-85.fr/social-image.webp",
-        "telephone": "06 33 96 80 23",
-        "email": "tag85@gmx.fr",
-        "url": "https://taxi-gervais-85.fr",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Stationnement Place Napoléon",
-          "addressLocality": "La Roche-sur-Yon",
-          "postalCode": "85000",
-          "addressCountry": "FR"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 46.6705,
-          "longitude": -1.426
-        },
-        "areaServed": [
-          { "@type": "City", "name": "La Roche-sur-Yon" },
-          { "@type": "City", "name": "Nantes" },
-          { "@type": "City", "name": "Les Sables-d'Olonne" },
-          { "@type": "City", "name": "La Tranche-sur-Mer" },
-          { "@type": "City", "name": "Saint-Gilles-Croix-de-Vie" },
-          { "@type": "City", "name": "Noirmoutier-en-l'Île" },
-          { "@type": "AdministrativeArea", "name": "Vendée" }
-        ],
-        "priceRange": "$$",
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday"
-          ],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      }
-    </script>
+    {
+      !noindex && (
+        <script
+          type='application/ld+json'
+          is:inline
+          set:html={jsonLd(donneesStructurees(Astro.url.pathname, title, description))}
+        />
+      )
+    }
 
     <!-- Open Graph / Facebook -->
     <meta property='og:type' content='website' />
     <meta property='og:url' content={Astro.url} />
     <meta property='og:title' content={title} />
-    <meta
-      property='og:description'
-      content={description ||
-        "Votre chauffeur de confiance à La Roche-sur-Yon. Anthony Gervais vous accompagne 7j/7 pour vos trajets privés, professionnels et médicaux (CPAM). Véhicule 8 places, déplacements Nantes, Les Sables, toute la Vendée. ☎️ 06 33 96 80 23"}
-    />
+    <meta property='og:description' content={description} />
     <meta property='og:image' content={socialImageUrl} />
     <meta property='og:image:width' content={String(taxiPhoto.width)} />
     <meta property='og:image:height' content={String(taxiPhoto.height)} />
     <meta property='og:image:alt' content={taxiPhoto.alt} />
+    <meta property='og:site_name' content='Taxi Anthony Gervais' />
     <meta property='og:locale' content='fr_FR' />
 
     <!-- Twitter -->
-    <meta property='twitter:card' content='summary_large_image' />
-    <meta property='twitter:url' content={Astro.url} />
-    <meta property='twitter:title' content={title} />
-    <meta
-      property='twitter:description'
-      content={description ||
-        "Votre chauffeur de confiance à La Roche-sur-Yon. Anthony Gervais vous accompagne 7j/7 pour vos trajets privés, professionnels et médicaux (CPAM). Véhicule 8 places, déplacements Nantes, Les Sables, toute la Vendée."}
-    />
-    <meta property='twitter:image' content={socialImageUrl} />
+    <meta name='twitter:card' content='summary_large_image' />
+    <meta name='twitter:url' content={Astro.url} />
+    <meta name='twitter:title' content={title} />
+    <meta name='twitter:description' content={description} />
+    <meta name='twitter:image' content={socialImageUrl} />
     <slot name='head' />
     <script is:inline>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches)

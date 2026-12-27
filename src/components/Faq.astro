@@ -1,0 +1,71 @@
+---
+import { jsonLd } from "../lib/seo";
+
+const questions = [
+  {
+    question: "Comment réserver un taxi à La Roche-sur-Yon ?",
+    reponse:
+      "Appelez directement Anthony Gervais au 06 33 96 80 23, disponible 24h/24 et 7j/7. Vous pouvez aussi envoyer un SMS si la ligne est occupée. Pour les déplacements récurrents ou les courses à l'aéroport, une réservation 24 à 48h à l'avance est recommandée.",
+  },
+  {
+    question: "Le taxi est-il conventionné CPAM pour les transports médicaux ?",
+    reponse:
+      "Oui, Taxi Anthony Gervais est agréé CPAM. Les trajets médicaux (dialyse, chimiothérapie, radiothérapie, consultations spécialisées) peuvent être pris en charge par la Sécurité Sociale sur prescription médicale. Renseignez-vous auprès de votre médecin ou de votre caisse.",
+    lien: { href: "/transport-medical-cpam/", label: "Conditions du transport médical" },
+  },
+  {
+    question: "Quelle est la zone d'intervention du taxi ?",
+    reponse:
+      "Basé à La Roche-sur-Yon (85), Taxi Gervais intervient dans toute la Vendée : Les Sables-d'Olonne, La Tranche-sur-Mer, Saint-Gilles-Croix-de-Vie, Noirmoutier, ainsi qu'à Nantes (gare SNCF et aéroport Atlantique). Le rapatriement longue distance est également disponible sur tout le territoire.",
+    lien: { href: "/taxi-vendee/", label: "Communes desservies en Vendée" },
+  },
+  {
+    question: "Combien de personnes le taxi peut-il transporter ?",
+    reponse:
+      "Le véhicule dispose de 8 places, idéal pour les familles nombreuses, les groupes d'amis ou les déplacements professionnels. Il dispose également d'un grand coffre pour les bagages, même en groupe.",
+    lien: { href: "/taxi-8-places-transport-groupe/", label: "Le taxi 8 places" },
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: questions.map(({ question, reponse }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: reponse },
+  })),
+};
+---
+
+<section id='questions' class='bg-slate-50 pt-20 md:pt-24'>
+  <script type='application/ld+json' is:inline set:html={jsonLd(schema)} />
+  <div class='mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8'>
+    <div class='mb-12'>
+      <p
+        class='mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-yellow-600'>
+        Questions fréquentes
+      </p>
+      <h2 class='text-3xl font-bold text-slate-900 md:text-4xl'>
+        Bien préparer votre trajet en taxi
+      </h2>
+    </div>
+    <div class='grid gap-6 md:grid-cols-2'>
+      {
+        questions.map(({ question, reponse, lien }) => (
+          <div class='surface p-7'>
+            <h3 class='text-lg font-bold text-slate-900'>{question}</h3>
+            <p class='mt-3 leading-relaxed text-slate-600'>{reponse}</p>
+            {lien && (
+              <a
+                href={lien.href}
+                class='mt-4 inline-block text-sm font-semibold text-slate-900 underline underline-offset-4 hover:text-yellow-700'>
+                {lien.label}
+              </a>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

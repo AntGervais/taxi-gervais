@@ -2,8 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Contact from "../components/Contact.astro";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
 import TariffTable from "../components/TariffTable.astro";
+import { jsonLd } from "../lib/seo";
+import { trajets, trajetsNantes } from "../data/trajets";
 import { googleRating } from "../data/google-rating";
 import { Image } from "astro:assets";
 import taxiImage from "../assets/taxi-anthony-gervais-laroche-85.webp";
@@ -14,12 +17,12 @@ const zones = [
   { label: "La Roche-sur-Yon", detail: "Commune de stationnement", href: "/" },
   {
     label: "Les Sables-d'Olonne",
-    detail: "~38 km · 30 à 40 min",
+    detail: `${trajets["/taxi-les-sables-d-olonne/"].distance} · 30 à 40 min`,
     href: "/taxi-les-sables-d-olonne/",
   },
   {
     label: "Challans",
-    detail: "~50 km · 45 min",
+    detail: `${trajets["/taxi-challans/"].distance} · 45 min`,
     href: "/taxi-challans/",
   },
   {
@@ -44,7 +47,7 @@ const zones = [
   },
   {
     label: "Puy du Fou",
-    detail: "Les Épesses · ~75 km",
+    detail: `Les Épesses · ${trajets["/taxi-puy-du-fou/"].distance}`,
     href: "/taxi-puy-du-fou/",
   },
   {
@@ -91,76 +94,77 @@ const prestations = [
 
 const exemples = [
   {
-    trajet: "La Roche-sur-Yon → Nantes (gare / aéroport)",
-    prix: "à partir de 160 €",
+    trajet: "La Roche-sur-Yon → Aéroport de Nantes",
+    prix: `${trajetsNantes.aeroport.prix} €`,
     href: "/taxi-nantes/",
   },
   {
     trajet: "La Roche-sur-Yon → Les Sables-d'Olonne",
-    prix: "à partir de 85 €",
+    prix: `${trajets["/taxi-les-sables-d-olonne/"].prix} €`,
     href: "/taxi-les-sables-d-olonne/",
   },
   {
     trajet: "La Roche-sur-Yon → Saint-Gilles-Croix-de-Vie",
-    prix: "à partir de 95 €",
+    prix: `${trajets["/taxi-saint-gilles-croix-de-vie/"].prix} €`,
     href: "/taxi-saint-gilles-croix-de-vie/",
   },
   {
     trajet: "La Roche-sur-Yon → Puy du Fou",
-    prix: "à partir de 135 €",
+    prix: `${trajets["/taxi-puy-du-fou/"].prix} €`,
     href: "/taxi-puy-du-fou/",
   },
 ];
+
+const faq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quelles communes de Vendée sont desservies ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basé à La Roche-sur-Yon, j'intervends dans tout le département : Les Sables-d'Olonne, Challans, Saint-Gilles-Croix-de-Vie, Saint-Jean-de-Monts, Noirmoutier, La Tranche-sur-Mer, Talmont-Saint-Hilaire, le Puy du Fou, ainsi que la gare et l'aéroport de Nantes. Les trajets longue distance au départ de la Vendée sont également possibles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le taxi est-il conventionné CPAM en Vendée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Taxi Anthony Gervais est agréé CPAM. Avec une prescription médicale valide et votre carte Vitale, je facture directement la CPAM et votre mutuelle : vous n'avez pas de frais à avancer si vous êtes éligible au tiers payant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il réserver à l'avance son taxi en Vendée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le service fonctionne 24h/24 et 7j/7 sur réservation. Pour un départ matinal vers l'aéroport de Nantes, un rendez-vous médical ou un trajet en pleine saison estivale, réservez 24 à 48h à l'avance. Pour les demandes de dernière minute, appelez le 06 33 96 80 23 : je fais mon maximum pour m'organiser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte un taxi en Vendée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": `Le tarif au compteur dépend de la distance, de l'horaire et des conditions de retour à la station. La grille préfectorale 2026 est indiquée sur cette page. Exemples : La Roche-sur-Yon → Les Sables-d'Olonne ${trajets["/taxi-les-sables-d-olonne/"].prix} €, La Roche-sur-Yon → gare de Nantes ${trajetsNantes.gare.prix} € (prix maximums estimés de jour, hors suppléments et péages). Un devis gratuit est fourni par téléphone.`
+      }
+    }
+  ]
+};
 ---
 
 <Layout
   title='Taxi Vendée, Chauffeur Agréé CPAM, 24h/24 | Gervais'
   description='Chauffeur taxi indépendant en Vendée. Agréé CPAM, véhicule 8 places. La Roche-sur-Yon, Les Sables, Challans, aéroport Nantes. Réservation : 06 33 96 80 23'>
-  <script type='application/ld+json' is:inline slot='head'>
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Quelles communes de Vendée sont desservies ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Basé à La Roche-sur-Yon, j'intervends dans tout le département : Les Sables-d'Olonne, Challans, Saint-Gilles-Croix-de-Vie, Saint-Jean-de-Monts, Noirmoutier, La Tranche-sur-Mer, Talmont-Saint-Hilaire, le Puy du Fou, ainsi que la gare et l'aéroport de Nantes. Les trajets longue distance au départ de la Vendée sont également possibles."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Le taxi est-il conventionné CPAM en Vendée ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui. Taxi Anthony Gervais est agréé CPAM. Avec une prescription médicale valide et votre carte Vitale, je facture directement la CPAM et votre mutuelle : vous n'avez pas de frais à avancer si vous êtes éligible au tiers payant."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Faut-il réserver à l'avance son taxi en Vendée ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Le service fonctionne 24h/24 et 7j/7 sur réservation. Pour un départ matinal vers l'aéroport de Nantes, un rendez-vous médical ou un trajet en pleine saison estivale, réservez 24 à 48h à l'avance. Pour les demandes de dernière minute, appelez le 06 33 96 80 23 : je fais mon maximum pour m'organiser."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Combien coûte un taxi en Vendée ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Le tarif au compteur dépend de la distance, de l'horaire et des conditions de retour à la station. La grille préfectorale 2026 est indiquée sur cette page. Exemples : La Roche-sur-Yon → Les Sables-d'Olonne à partir de 85 €, La Roche-sur-Yon → Nantes à partir de 160 €. Un devis gratuit est fourni par téléphone."
-          }
-        }
-      ]
-    }
-  </script>
+  <script type='application/ld+json' is:inline slot='head' set:html={jsonLd(faq)} />
   <Navbar />
   <main>
     <!-- Hero Section -->
     <section class='bg-slate-900 text-white py-20'>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <div
             class='mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm backdrop-blur-sm'>
@@ -352,9 +356,11 @@ const exemples = [
         </div>
 
         <p class='mt-8 text-sm text-slate-400'>
-          Votre commune n'apparaît pas ? Talmont-Saint-Hilaire, Jard-sur-Mer,
-          La Faute-sur-Mer, L'Aiguillon-sur-Mer et les autres communes
-          vendéennes sont également desservies,
+          Votre commune n'apparaît pas ? <a href='/taxi-talmont-saint-hilaire/' class='text-slate-200 underline underline-offset-2 hover:text-yellow-400'>Talmont-Saint-Hilaire</a>,{" "}
+          <a href='/taxi-jard-sur-mer/' class='text-slate-200 underline underline-offset-2 hover:text-yellow-400'>Jard-sur-Mer</a>,{" "}
+          <a href='/taxi-la-faute-sur-mer/' class='text-slate-200 underline underline-offset-2 hover:text-yellow-400'>La Faute-sur-Mer</a>,{" "}
+          <a href='/taxi-l-aiguillon-sur-mer/' class='text-slate-200 underline underline-offset-2 hover:text-yellow-400'>L'Aiguillon-sur-Mer</a> et les autres communes
+          vendéennes sont également desservies,{" "}
           <a
             href='tel:0633968023'
             class='font-semibold text-yellow-400 hover:underline'
@@ -450,7 +456,7 @@ const exemples = [
           </ul>
         </div>
         <p class='mt-4 text-sm italic text-slate-500'>
-          Estimations pour un départ de jour depuis La Roche-sur-Yon. Le prix
+          Prix maximums estimés, hors suppléments et péages, pour un départ de jour depuis La Roche-sur-Yon. Le prix
           final dépend du point de prise en charge, de l'horaire et du nombre de
           passagers.
           <a
@@ -543,8 +549,8 @@ const exemples = [
             </h3>
             <p class='ml-8 text-slate-700'>
               Le tarif au compteur dépend de la distance, de l'horaire et des
-              conditions de retour à la station. Comptez à partir de 85 € pour
-              Les Sables-d'Olonne et 160 € pour Nantes.
+              conditions de retour à la station. Comptez au maximum {trajets["/taxi-les-sables-d-olonne/"].prix} € pour
+              Les Sables-d'Olonne et {trajetsNantes.gare.prix} € pour la gare de Nantes (prix estimés de jour, hors suppléments et péages).
               Toute la grille est détaillée sur la page <a
                 href='/tarifs/'
                 class='font-semibold text-yellow-700 hover:underline'>tarifs</a

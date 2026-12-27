@@ -1,10 +1,14 @@
 ---
+import { taxiTariffs } from "../data/taxi-tariffs";
+import { trajets, trajetsNantes } from "../data/trajets";
+
 const routes = [
   {
     title: "Transfert aéroport & gare",
     description:
       "Taxi La Roche-sur-Yon ↔ Nantes : liaisons vers l'aéroport Nantes Atlantique et la gare SNCF. Ponctualité garantie.",
-    price: "à partir de 160 €",
+    price: `${trajetsNantes.gare.prix} €`,
+    note: "Gare de Nantes, de jour : prix maximum estimé, hors suppléments et péages",
     icon: "fas fa-plane",
     link: "/taxi-nantes/",
   },
@@ -12,7 +16,8 @@ const routes = [
     title: "Direction le littoral",
     description:
       "Taxi vers La Tranche-sur-Mer, Les Sables-d'Olonne et les plages de Vendée. Familles et groupes avec véhicule 8 places.",
-    price: "à partir de 80 €",
+    price: `${trajets["/taxi-la-tranche-sur-mer/"].prix} €`,
+    note: "La Tranche-sur-Mer, de jour : prix maximum estimé, hors suppléments et péages",
     icon: "fas fa-umbrella-beach",
     link: "/taxi-la-tranche-sur-mer/",
   },
@@ -20,7 +25,8 @@ const routes = [
     title: "Trajets urbains",
     description:
       "Déplacements à La Roche-sur-Yon : gare SNCF, centre hospitalier, rendez-vous personnel et professionnel. Tarifs réglementés.",
-    price: "à partir de 10 €",
+    price: `à partir de ${taxiTariffs.minimum} €`,
+    note: "Minimum par course, suppléments inclus",
     icon: "fas fa-city",
     link: "/tarifs/",
   },
@@ -64,6 +70,7 @@ const routes = [
               <p class='text-2xl font-bold tabular-nums text-slate-900'>
                 {route.price}
               </p>
+              <p class='mt-1 text-xs text-slate-500'>{route.note}</p>
               <a
                 href={route.link}
                 class='mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 transition-all hover:gap-2.5 hover:text-yellow-700'>

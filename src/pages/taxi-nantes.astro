@@ -1,17 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import { trajetsNantes } from "../data/trajets";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title='Taxi La Roche-sur-Yon → Nantes | Aéroport & Gare | 24/24'
-  description='Besoin d un taxi entre La Roche-sur-Yon et Nantes ? Transferts aéroport Nantes Atlantique et Gare de Nantes à tarif fixe. Véhicule 8 places. Réservez au 06 33 96 80 23.'>
+  title="Taxi La Roche-sur-Yon – Nantes, gare et aéroport | Gervais"
+  description={`Taxi entre La Roche-sur-Yon et Nantes : gare ${trajetsNantes.gare.prix} €, aéroport ${trajetsNantes.aeroport.prix} € (prix maximum estimé de jour, hors suppléments et péages). 24h/24.`}>
   <Navbar />
   <main>
     <!-- Hero Section -->
     <section class='bg-slate-900 text-white py-20'>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <p
             class='mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-semibold text-yellow-400'>
@@ -103,7 +106,7 @@ import Footer from "../components/Footer.astro";
             </h2>
             <p class='text-slate-600 mb-4 text-sm'>
               Un rendez-vous d'affaires à Nantes ? Travaillez à bord de mon
-              véhicule spacieux pendant que je assure la route.
+              véhicule spacieux pendant que j'assure la route.
             </p>
             <ul class='text-sm text-slate-500 space-y-2'>
               <li>
@@ -114,7 +117,7 @@ import Footer from "../components/Footer.astro";
               </li>
               <li>
                 <i class='fas fa-check text-green-500 mr-2'></i> Véhicule 8 places
-                (Equipe)
+                (équipe)
               </li>
             </ul>
           </div>
@@ -126,41 +129,38 @@ import Footer from "../components/Footer.astro";
     <section class='py-20 bg-slate-900 text-white'>
       <div class='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
         <h2 class='text-3xl font-bold mb-12 text-center'>
-          Estimation de prix La Roche-Nantes
+          Prix du taxi La Roche-sur-Yon – Nantes
         </h2>
         <div class='overflow-hidden rounded-xl border border-slate-700'>
           <table class='w-full text-left'>
             <thead class='bg-slate-800 text-yellow-400'>
               <tr>
                 <th class='p-4 border-b border-slate-700'>Destinations</th>
-                <th class='p-4 border-b border-slate-700'>Tarif indicatif</th>
+                <th class='p-4 border-b border-slate-700'>Jour</th>
+                <th class='p-4 border-b border-slate-700'>Nuit</th>
               </tr>
             </thead>
             <tbody class='text-slate-300'>
               <tr>
                 <td class='p-4 border-b border-slate-700'
-                  >La Roche → Nantes Aéroport</td
+                  >La Roche → Aéroport de Nantes ({trajetsNantes.aeroport.distance})</td
                 >
-                <td class='p-4 border-b border-slate-700'>à partir de 160€</td>
+                <td class='whitespace-nowrap p-4 border-b border-slate-700'>{trajetsNantes.aeroport.prix} €</td>
+                <td class='whitespace-nowrap p-4 border-b border-slate-700'>{trajetsNantes.aeroport.prixNuit} €</td>
               </tr>
               <tr>
                 <td class='p-4 border-b border-slate-700'
-                  >La Roche → Nantes Centre / Gare</td
+                  >La Roche → Gare de Nantes ({trajetsNantes.gare.distance})</td
                 >
-                <td class='p-4 border-b border-slate-700'>à partir de 180€</td>
-              </tr>
-              <tr>
-                <td class='p-4 border-b border-slate-700'
-                  >La Roche → Nantes Sud</td
-                >
-                <td class='p-4 border-b border-slate-700'>à partir de 150€</td>
+                <td class='whitespace-nowrap p-4 border-b border-slate-700'>{trajetsNantes.gare.prix} €</td>
+                <td class='whitespace-nowrap p-4 border-b border-slate-700'>{trajetsNantes.gare.prixNuit} €</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class='mt-6 text-sm text-slate-500 italic text-center'>
-          *Tarifs indicatifs selon la réglementation en vigueur. Contactez-moi
-          pour un devis précis.
+        <p class='mt-6 text-sm text-slate-400 text-center'>
+          Prix maximums estimés pour un aller simple, selon <a href='/tarifs/' class='underline underline-offset-2 hover:text-yellow-400'>le barème préfectoral</a>{" "}
+          avec retour à vide, hors suppléments, péages et attente. Le prix de nuit vaut aussi le dimanche et les jours fériés. Contactez-moi pour un devis précis.
         </p>
       </div>
     </section>

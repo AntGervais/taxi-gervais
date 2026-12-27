@@ -1,0 +1,41 @@
+---
+import { arrete, taxiTariffs } from "../data/taxi-tariffs";
+import type { trajets } from "../data/trajets";
+
+interface Props {
+  trajet: (typeof trajets)[keyof typeof trajets];
+}
+
+const { trajet } = Astro.props;
+const lignes = [
+  { label: "Distance :", valeur: trajet.distance },
+  { label: "Temps estimé :", valeur: trajet.duree },
+  { label: "Prix maximum estimé, de jour :", valeur: `${trajet.prix} €` },
+  { label: "Prix maximum estimé, nuit, dimanche et fériés :", valeur: `${trajet.prixNuit} €` },
+];
+---
+
+<div class='card-accent surface surface-interactive p-8 flex flex-col justify-center'>
+  <h3 class='text-2xl font-bold text-slate-900 mb-4'>Infos Trajet</h3>
+  <ul class='space-y-4'>
+    {
+      lignes.map(({ label, valeur }) => (
+        <li class='flex justify-between gap-4 border-b border-slate-200 pb-2'>
+          <span class='font-medium'>{label}</span>
+          <span class='shrink-0 text-right'>{valeur}</span>
+        </li>
+      ))
+    }
+    <li class='flex justify-between gap-4'>
+      <span class='font-medium text-yellow-600'>Disponibilité&nbsp;:</span>
+      <span class='text-right'>7j/7 sur réservation</span>
+    </li>
+  </ul>
+  <p class='mt-6 text-xs text-slate-500'>
+    Aller simple depuis le centre de La Roche-sur-Yon, calculé selon{" "}
+    <a href='/tarifs/' class='underline underline-offset-2 hover:text-slate-900'>le barème préfectoral {arrete.annee}</a>{" "}
+    avec retour à vide. Hors suppléments, péages et attente{" "}
+    ({taxiTariffs.extraPassenger} € par passager à partir du cinquième). Le prix
+    dépend de vos adresses exactes.
+  </p>
+</div>

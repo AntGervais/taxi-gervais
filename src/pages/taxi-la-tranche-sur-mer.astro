@@ -1,18 +1,24 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import InfosTrajet from "../components/InfosTrajet.astro";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
+import { trajets } from "../data/trajets";
+
+const trajet = trajets["/taxi-la-tranche-sur-mer/"];
 ---
 
 <Layout
-  title='Taxi La Roche-sur-Yon → La Tranche-sur-Mer | Trajets Littoral'
-  description='Besoin d un taxi entre La Roche-sur-Yon et La Tranche-sur-Mer ? Transferts vers les plages de Vendée à tarif transparent. Véhicule 8 places. Réservez au 06 33 96 80 23.'>
+  title={`Taxi La Roche-sur-Yon – ${trajet.nom}, environ ${trajet.prix} €`}
+  description={`De La Roche-sur-Yon aux plages de La Tranche-sur-Mer en taxi : environ ${trajet.km} km, 40 à 50 minutes de route, véhicule 8 places. Réservation : 06 33 96 80 23`}>
   <Navbar />
   <main>
     <!-- Hero Section -->
     <section
       class='bg-slate-900 text-white py-20'>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <div
             class='inline-block bg-yellow-400 text-slate-900 px-4 py-2 rounded-full text-sm font-bold mb-6'>
@@ -68,8 +74,7 @@ import Footer from "../components/Footer.astro";
               </h3>
               <p>
                 Grâce à mon <strong>véhicule 8 places</strong>, emmenez toute
-                votre tribu et vos équipements de plage (sacs, jeux, planches)
-                sans supplément.
+                votre tribu et vos équipements de plage (sacs, jeux, planches).
               </p>
             </div>
           </div>
@@ -104,32 +109,7 @@ import Footer from "../components/Footer.astro";
             </div>
           </div>
         </div>
-        <div
-          class='card-accent surface surface-interactive p-8 flex flex-col justify-center'>
-          <h3 class='text-2xl font-bold text-slate-900 mb-4'>Infos Trajet</h3>
-          <ul class='space-y-4'>
-            <li class='flex justify-between border-b border-slate-200 pb-2'>
-              <span class='font-medium'>Distance :</span>
-              <span>~40 km</span>
-            </li>
-            <li class='flex justify-between border-b border-slate-200 pb-2'>
-              <span class='font-medium'>Temps estimé :</span>
-              <span>40 à 50 minutes</span>
-            </li>
-            <li class='flex justify-between border-b border-slate-200 pb-2'>
-              <span class='font-medium'>Estimation Prix (Jour) :</span>
-              <span>à partir de 85€</span>
-            </li>
-            <li class='flex justify-between'>
-              <span class='font-medium text-yellow-600'>Disponibilité :</span>
-              <span>7j/7 sur réservation</span>
-            </li>
-          </ul>
-          <p class='mt-6 text-xs text-slate-500 italic'>
-            *Les tarifs peuvent varier selon le point de départ précis et
-            l'horaire de prise en charge.
-          </p>
-        </div>
+        <InfosTrajet {trajet} />
       </div>
     </section>
 

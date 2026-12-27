@@ -1,7 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import InfosTrajet from "../components/InfosTrajet.astro";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
+import { jsonLd } from "../lib/seo";
+import { trajets } from "../data/trajets";
+
+const trajet = trajets["/taxi-challans/"];
 
 // Motifs de course les plus fréquents à Challans : la ville est un pôle de
 // services du nord-Vendée (hôpital, gare TER) autant qu'un point de passage
@@ -45,56 +51,57 @@ const littoral = [
   { href: "/taxi-la-tranche-sur-mer/", label: "La Tranche-sur-Mer" },
   { href: "/taxi-la-faute-sur-mer/", label: "La Faute-sur-Mer" },
 ];
+
+const faq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien coûte un taxi entre La Roche-sur-Yon et Challans ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": `Le prix maximum estimé est de ${trajet.prix} €, hors suppléments et péages, pour un trajet de jour entre La Roche-sur-Yon et Challans, soit environ ${trajet.km} km et 45 minutes de route. Le prix suit les tarifs réglementés de la Vendée et varie selon le point de prise en charge exact et l'horaire : un tarif de nuit s'applique entre 19h et 7h, ainsi que les dimanches et jours fériés. Appelez le 06 33 96 80 23 pour un devis gratuit.`
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le transport vers le centre hospitalier de Challans est-il pris en charge ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si votre médecin vous a prescrit un transport en taxi. Taxi Anthony Gervais est agréé CPAM : avec une prescription médicale valide et votre carte Vitale, je facture directement la CPAM et votre mutuelle pour vos trajets vers le centre hospitalier Loire Vendée Océan, site de Challans. Vous n'avez aucun frais à avancer si vous êtes éligible au tiers payant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on réserver un taxi de Challans vers Noirmoutier ou Saint-Jean-de-Monts ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Challans est le point de passage naturel vers le littoral nord-vendéen : Saint-Jean-de-Monts est à environ 20 minutes, Saint-Gilles-Croix-de-Vie à 25 minutes et l'île de Noirmoutier à environ 35 minutes par le pont. L'aéroport de Nantes Atlantique est à environ 1h de route."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il réserver à l'avance pour un taxi à Challans ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Challans se situe à environ 45 minutes de ma commune de stationnement, La Roche-sur-Yon : la réservation est donc recommandée, idéalement 24 à 48h à l'avance pour un rendez-vous médical, un train ou un vol matinal. Le service fonctionne 24h/24 et 7j/7 sur réservation, y compris les week-ends et jours fériés."
+      }
+    }
+  ]
+};
 ---
 
 <Layout
   title='Taxi Challans 24h/24, Agréé CPAM, 8 Places | Gervais'
   description='Taxi à Challans (85) : hôpital, gare, marché, Noirmoutier, Saint-Jean-de-Monts, aéroport Nantes. Agréé CPAM, véhicule 8 places. ☎ 06 33 96 80 23'>
-  <script type='application/ld+json' is:inline slot='head'>
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Combien coûte un taxi entre La Roche-sur-Yon et Challans ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Comptez à partir de 110 € pour un trajet de jour entre La Roche-sur-Yon et Challans, soit environ 50 km et 45 minutes de route. Le prix suit les tarifs réglementés de la Vendée et varie selon le point de prise en charge exact et l'horaire : un tarif de nuit s'applique entre 19h et 7h, ainsi que les dimanches et jours fériés. Appelez le 06 33 96 80 23 pour un devis gratuit."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Le transport vers le centre hospitalier de Challans est-il pris en charge ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui, si votre médecin vous a prescrit un transport en taxi. Taxi Anthony Gervais est agréé CPAM : avec une prescription médicale valide et votre carte Vitale, je facture directement la CPAM et votre mutuelle pour vos trajets vers le centre hospitalier Loire Vendée Océan, site de Challans. Vous n'avez aucun frais à avancer si vous êtes éligible au tiers payant."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Peut-on réserver un taxi de Challans vers Noirmoutier ou Saint-Jean-de-Monts ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui. Challans est le point de passage naturel vers le littoral nord-vendéen : Saint-Jean-de-Monts est à environ 20 minutes, Saint-Gilles-Croix-de-Vie à 25 minutes et l'île de Noirmoutier à environ 35 minutes par le pont. L'aéroport de Nantes Atlantique est à environ 1h de route."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Faut-il réserver à l'avance pour un taxi à Challans ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Challans se situe à environ 45 minutes de ma commune de stationnement, La Roche-sur-Yon : la réservation est donc recommandée, idéalement 24 à 48h à l'avance pour un rendez-vous médical, un train ou un vol matinal. Le service fonctionne 24h/24 et 7j/7 sur réservation, y compris les week-ends et jours fériés."
-          }
-        }
-      ]
-    }
-  </script>
+  <script type='application/ld+json' is:inline slot='head' set:html={jsonLd(faq)} />
   <Navbar />
   <main>
     <!-- Hero Section -->
     <section class='bg-slate-900 text-white py-20'>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <div
             class='inline-block bg-yellow-400 text-slate-900 px-4 py-2 rounded-full text-sm font-bold mb-6'>
@@ -178,7 +185,7 @@ const littoral = [
                     >véhicule 8 places</a
                   ></strong
                 > récent et confortable, déplacez toute la famille ou l'équipe en
-                un seul trajet, bagages compris et sans supplément.
+                un seul trajet, bagages compris.
               </p>
             </div>
           </div>
@@ -200,32 +207,7 @@ const littoral = [
             </div>
           </div>
         </div>
-        <div
-          class='card-accent surface surface-interactive p-8 flex flex-col justify-center'>
-          <h3 class='text-2xl font-bold text-slate-900 mb-4'>Infos Trajet</h3>
-          <ul class='space-y-4'>
-            <li class='flex justify-between border-b border-slate-200 pb-2'>
-              <span class='font-medium'>Distance :</span>
-              <span>~50 km</span>
-            </li>
-            <li class='flex justify-between border-b border-slate-200 pb-2'>
-              <span class='font-medium'>Temps estimé :</span>
-              <span>45 à 55 minutes</span>
-            </li>
-            <li class='flex justify-between border-b border-slate-200 pb-2'>
-              <span class='font-medium'>Estimation Prix (Jour) :</span>
-              <span>à partir de 110€</span>
-            </li>
-            <li class='flex justify-between'>
-              <span class='font-medium text-yellow-600'>Disponibilité :</span>
-              <span>7j/7 sur réservation</span>
-            </li>
-          </ul>
-          <p class='mt-6 text-xs text-slate-500 italic'>
-            *Les tarifs peuvent varier selon le point de départ précis et
-            l'horaire de prise en charge.
-          </p>
-        </div>
+        <InfosTrajet {trajet} />
       </div>
     </section>
 
@@ -329,8 +311,8 @@ const littoral = [
               <span>Combien coûte un taxi entre La Roche-sur-Yon et Challans ?</span>
             </h3>
             <p class='ml-8 text-slate-700'>
-              Comptez <strong>à partir de 110 €</strong> pour un trajet de jour,
-              soit environ 50 km et 45 minutes de route. Le prix suit les <a
+              Le prix maximum estimé est de <strong>{trajet.prix} €</strong>, hors suppléments et péages, pour un trajet de jour,
+              soit environ {trajet.km} km et 45 minutes de route. Le prix suit les <a
                 href='/tarifs/'
                 class='font-semibold text-yellow-700 hover:underline'
                 >tarifs réglementés de la Vendée</a

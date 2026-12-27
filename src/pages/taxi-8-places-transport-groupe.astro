@@ -1,12 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title='Taxi 8 Places La Roche-sur-Yon | Taxi Gervais'
-  description='Véhicule 8 places spacieux et confortable pour vos déplacements en groupe à La Roche-sur-Yon. Parfait pour familles, événements, sorties groupe, aéroport. Réservez votre taxi 8 places.'>
+  title="Taxi 8 places à La Roche-sur-Yon, groupes et familles"
+  description="Jusqu'à 8 passagers et leurs bagages dans un seul taxi à La Roche-sur-Yon : familles, sorties de groupe, aéroport. Devis gratuit au 06 33 96 80 23.">
   <script type='application/ld+json' is:inline slot='head'>
     {
       "@context": "https://schema.org",
@@ -17,7 +18,7 @@ import Footer from "../components/Footer.astro";
           "name": "Combien coûte un trajet en taxi 8 places ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le tarif dépend de la distance et de la durée du trajet. Le prix est unique pour le véhicule (pas par passager), ce qui le rend très économique quand on divise par 8 ! Appelez-moi pour un devis gratuit adapté à votre trajet."
+            "text": "Le tarif dépend de la distance et de la durée du trajet. Une seule course à partager entre les passagers, avec le supplément réglementé de 4 € par personne à partir du cinquième. Appelez-moi pour un devis gratuit adapté à votre trajet."
           }
         },
         {
@@ -53,6 +54,7 @@ import Footer from "../components/Footer.astro";
     <section
       class='bg-slate-900 text-white py-20'>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <div
             class='inline-block bg-yellow-400 text-slate-900 px-4 py-2 rounded-full text-sm font-bold mb-6'>
@@ -60,7 +62,7 @@ import Footer from "../components/Footer.astro";
             Véhicule 8 Places
           </div>
           <h1 class='text-4xl md:text-5xl font-bold mb-6 leading-tight'>
-            Transport de Groupe avec Véhicule 8 Places
+            Taxi 8 places à La Roche-sur-Yon pour vos groupes
           </h1>
           <p class='text-xl text-slate-300 mb-8'>
             Voyagez ensemble sans compromis ! Mon taxi 8 places vous permet de
@@ -594,10 +596,7 @@ import Footer from "../components/Footer.astro";
               <span>Combien coûte un trajet en taxi 8 places ?</span>
             </h3>
             <p class='text-slate-700 ml-8'>
-              Le tarif dépend de la distance et de la durée du trajet. Le prix
-              est unique pour le véhicule (pas par passager), ce qui le rend
-              très économique quand on divise par 8 ! Appelez-moi pour un devis
-              gratuit adapté à votre trajet.
+              Le tarif dépend de la distance et de la durée du trajet. Une seule course à partager entre les passagers, avec le supplément réglementé de 4 € par personne à partir du cinquième. Appelez-moi pour un devis gratuit adapté à votre trajet.
             </p>
           </div>
 

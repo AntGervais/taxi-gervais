@@ -1,12 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import { trajetsNantes } from "../data/trajets";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title='Taxi Aéroport Nantes & Gare - La Roche-sur-Yon | Taxi Gervais'
-  description="Transfert fiable vers l'aéroport Nantes Atlantique et les gares depuis La Roche-sur-Yon. Ponctualité garantie, véhicule 8 places, tarif fixe sur devis. Réservez votre taxi.">
+  title="Taxi aéroport de Nantes depuis La Roche-sur-Yon | Gervais"
+  description="Transfert en taxi de La Roche-sur-Yon à l'aéroport Nantes Atlantique et aux gares, environ 1 h de route. Suivi des vols, 8 places, prix convenu à l'avance.">
   <script type='application/ld+json' slot='head'>
     {
       "@context": "https://schema.org",
@@ -53,6 +55,7 @@ import Footer from "../components/Footer.astro";
     <section
       class='bg-slate-900 text-white py-20'>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <div
             class='inline-block bg-yellow-400 text-slate-900 px-4 py-2 rounded-full text-sm font-bold mb-6'>
@@ -107,7 +110,7 @@ import Footer from "../components/Footer.astro";
               <div class='flex items-center text-slate-700'>
                 <i class='fas fa-map-marker-alt text-yellow-500 w-6 mr-3'></i>
                 <span
-                  ><strong>Distance :</strong> ~80 km depuis La Roche-sur-Yon</span
+                  ><strong>Distance :</strong> {trajetsNantes.aeroport.distance} depuis La Roche-sur-Yon</span
                 >
               </div>
               <div class='flex items-center text-slate-700'>
@@ -116,7 +119,7 @@ import Footer from "../components/Footer.astro";
               </div>
               <div class='flex items-center text-slate-700'>
                 <i class='fas fa-euro-sign text-yellow-500 w-6 mr-3'></i>
-                <span><strong>Tarif :</strong> Sur devis (tarif fixe)</span>
+                <span><strong>Prix maximum estimé :</strong> {trajetsNantes.aeroport.prix} € de jour, hors suppléments et péages</span>
               </div>
             </div>
 
@@ -156,16 +159,16 @@ import Footer from "../components/Footer.astro";
               <div class='flex items-center text-slate-700'>
                 <i class='fas fa-map-marker-alt text-yellow-500 w-6 mr-3'></i>
                 <span
-                  ><strong>Distance :</strong> ~70 km depuis La Roche-sur-Yon</span
+                  ><strong>Distance :</strong> {trajetsNantes.gare.distance} depuis La Roche-sur-Yon</span
                 >
               </div>
               <div class='flex items-center text-slate-700'>
                 <i class='fas fa-clock text-yellow-500 w-6 mr-3'></i>
-                <span><strong>Durée :</strong> Environ 50 min de trajet</span>
+                <span><strong>Durée :</strong> Environ 1h de trajet</span>
               </div>
               <div class='flex items-center text-slate-700'>
                 <i class='fas fa-euro-sign text-yellow-500 w-6 mr-3'></i>
-                <span><strong>Tarif :</strong> Sur devis (tarif fixe)</span>
+                <span><strong>Prix maximum estimé :</strong> {trajetsNantes.gare.prix} € de jour, hors suppléments et péages</span>
               </div>
             </div>
 

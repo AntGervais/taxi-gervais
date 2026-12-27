@@ -1,5 +1,5 @@
 ---
-import { formatEuros, taxiTariffs } from "../data/taxi-tariffs";
+import { arrete, formatEuros, taxiTariffs } from "../data/taxi-tariffs";
 
 const rates = [
   { code: "A", period: "Jour", returnTrip: "Retour en charge" },
@@ -11,7 +11,7 @@ const rates = [
 
 <div class='surface overflow-hidden'>
   <table class='w-full text-left text-sm sm:text-base'>
-    <caption class='sr-only'>Tarifs maximaux des taxis en Vendée en 2026</caption>
+    <caption class='sr-only'>Tarifs maximaux des taxis en Vendée en {arrete.annee}</caption>
     <thead class='bg-slate-900 text-white'>
       <tr>
         <th scope='col' class='px-3 py-4 sm:px-4'>Tarif</th>
@@ -53,8 +53,8 @@ const rates = [
 </div>
 <p class='mt-3 text-center text-sm text-slate-600'>
   <a
-    href='https://www.lctaxilesables.fr/arrete-prefectoral-taxis-vendee-2026.pdf'
+    href={arrete.url}
     class='underline underline-offset-2 hover:text-slate-900'>
-    Arrêté préfectoral APDDPP-26-0033 du 11 février 2026 (PDF)
+    Arrêté préfectoral {arrete.reference} du {arrete.date} (PDF)
   </a>
 </p>

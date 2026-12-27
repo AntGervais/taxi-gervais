@@ -1,12 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title='Rapatriement panne Taxi La Roche-sur-Yon | Taxi Gervais'
-  description='Votre voiture en panne loin de chez vous ? Service de rapatriement taxi longue distance, pris en charge par votre assurance auto. Disponible 7j/7 en Vendée et toute la France.'>
+  title="Rapatriement en taxi après une panne en Vendée | Gervais"
+  description="Voiture en panne loin de chez vous ? Retour en taxi vers la Vendée, 7j/7 et toutes distances, avec famille et bagages. Appelez le 06 33 96 80 23.">
   <script type='application/ld+json' slot='head'>
     {
       "@context": "https://schema.org",
@@ -55,6 +56,7 @@ import Footer from "../components/Footer.astro";
         class='pointer-events-none absolute -right-40 -top-40 -z-10 h-[30rem] w-[30rem] rounded-full bg-red-500/10 blur-3xl'>
       </div>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <div
             class='mb-6 inline-flex items-center gap-2 rounded-full bg-red-500/15 px-4 py-1.5 text-sm font-semibold text-red-300 ring-1 ring-red-500/30'>

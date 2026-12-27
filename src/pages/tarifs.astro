@@ -1,14 +1,23 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import FilAriane from "../components/FilAriane.astro";
 import Footer from "../components/Footer.astro";
 import TariffTable from "../components/TariffTable.astro";
-import { formatEuros, taxiTariffs } from "../data/taxi-tariffs";
+import { listeTrajets, trajetHopital, trajetsNantes } from "../data/trajets";
+import { formatEuros, prixCourse, taxiTariffs } from "../data/taxi-tariffs";
+
+const destinations = [
+  { href: "/transport-medical-cpam/", ...trajetHopital },
+  ...listeTrajets,
+  { href: "/taxi-nantes/", ...trajetsNantes.gare },
+  { href: "/taxi-gare-aeroport-nantes/", ...trajetsNantes.aeroport },
+];
 
 const examples = [5, 10].map((distance) => ({
   distance,
-  day: formatEuros(taxiTariffs.pickup + distance * taxiTariffs.perKilometre.C),
-  night: formatEuros(taxiTariffs.pickup + distance * taxiTariffs.perKilometre.D),
+  day: formatEuros(prixCourse(distance, "C")),
+  night: formatEuros(prixCourse(distance, "D")),
 }));
 ---
 
@@ -21,6 +30,7 @@ const examples = [5, 10].map((distance) => ({
     <section
       class='bg-slate-900 text-white py-20'>
       <div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <FilAriane />
         <div class='max-w-3xl'>
           <h1 class='text-4xl md:text-5xl font-bold mb-6 leading-tight'>
             Tarifs taxi à <span class='text-yellow-400'
@@ -69,8 +79,8 @@ const examples = [5, 10].map((distance) => ({
           taxi revient à vide.
         </p>
         <p class='mt-3 text-slate-700'>
-          L'arrêté prévoit un supplément de 4 € par passager à partir du
-          cinquième et de 2 € par bagage nécessitant un équipement extérieur
+          L'arrêté prévoit un supplément de {taxiTariffs.extraPassenger} € par passager à partir du
+          cinquième et de {taxiTariffs.extraLuggage} € par bagage nécessitant un équipement extérieur
           ou par valise au-delà de trois par passager.
         </p>
 
@@ -78,8 +88,8 @@ const examples = [5, 10].map((distance) => ({
           Exemples pour un aller simple
         </h3>
         <p class='mb-4 text-slate-700'>
-          Estimations avec retour à vide, prise en charge incluse, hors attente,
-          péage et suppléments. Le montant réel dépend du trajet au compteur.
+          Prix maximums estimés avec retour à vide, prise en charge incluse, hors
+          suppléments, péages et attente. Le montant réel dépend du trajet au compteur.
         </p>
         <ul class='surface-inset space-y-3 p-5 text-slate-700'>
           {
@@ -93,33 +103,39 @@ const examples = [5, 10].map((distance) => ({
 
         <div class='surface-inset-warm mt-8 p-6'>
           <h3 class='mb-3 text-lg font-bold text-yellow-900'>Trajets au départ de La Roche-sur-Yon</h3>
-          <p class='mb-3 text-sm text-yellow-950'>
-            Exemples de prix indicatifs en journée. Appelez avec vos adresses
-            exactes pour une estimation adaptée à votre trajet.
+          <p class='mb-4 text-sm text-yellow-950'>
+            Prix maximums estimés pour un aller simple avec retour à vide, depuis le
+            centre de La Roche-sur-Yon, hors suppléments, péages et attente.
+            Le prix de nuit vaut aussi le dimanche et les jours fériés.
+            Appelez avec vos adresses exactes pour une estimation précise.
           </p>
-          <ul class='space-y-2 text-yellow-950'>
-            <li><strong>Centre hospitalier départemental</strong> · à partir de 10 €</li>
-            <li>
-              <a href='/taxi-les-sables-d-olonne/' class='font-semibold underline underline-offset-2'>Les Sables-d'Olonne</a>
-              · à partir de 85 €
-            </li>
-            <li>
-              <a href='/taxi-saint-gilles-croix-de-vie/' class='font-semibold underline underline-offset-2'>Saint-Gilles-Croix-de-Vie</a>
-              · à partir de 95 €
-            </li>
-            <li>
-              <a href='/taxi-puy-du-fou/' class='font-semibold underline underline-offset-2'>Puy du Fou</a>
-              · à partir de 135 €
-            </li>
-            <li>
-              <a href='/taxi-nantes/' class='font-semibold underline underline-offset-2'>Gare ou aéroport de Nantes</a>
-              · à partir de 160 €
-            </li>
-          </ul>
+          <table class='w-full text-left text-sm text-yellow-950 sm:text-base'>
+            <thead>
+              <tr class='border-b border-yellow-300'>
+                <th scope='col' class='py-2 pr-3'>Destination</th>
+                <th scope='col' class='py-2 pr-3 text-right'>Jour</th>
+                <th scope='col' class='py-2 text-right'>Nuit</th>
+              </tr>
+            </thead>
+            <tbody class='divide-y divide-yellow-200'>
+              {
+                destinations.map(({ href, nom, distance, prix, prixNuit }) => (
+                  <tr>
+                    <th scope='row' class='py-2 pr-3 font-normal'>
+                      <a href={href} class='font-semibold underline underline-offset-2'>{nom}</a>{" "}
+                      <span class='whitespace-nowrap text-sm'>{distance}</span>
+                    </th>
+                    <td class='whitespace-nowrap py-2 pr-3 text-right font-bold'>{prix} €</td>
+                    <td class='whitespace-nowrap py-2 text-right'>{prixNuit} €</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
         </div>
 
         <p class='mt-6 text-slate-700'>
-          Pour un trajet prescrit par votre médecin, consultez les conditions du
+          Pour un trajet prescrit par votre médecin, consultez les conditions du{" "}
           <a href='/transport-medical-cpam/' class='font-semibold underline underline-offset-2'>transport médical conventionné CPAM</a>.
         </p>
       </div>

@@ -1,0 +1,26 @@
+---
+import { filAriane } from "../data/pages";
+
+const etapes = filAriane(Astro.url.pathname);
+---
+
+{
+  etapes.length > 0 && (
+    <nav aria-label="Fil d'Ariane" class='mb-6 text-sm text-slate-300'>
+      <ol class='flex flex-wrap items-center gap-x-2 gap-y-1'>
+        {etapes.map(({ nom, href }, i) =>
+          i < etapes.length - 1 ? (
+            <li class='flex items-center gap-2'>
+              <a href={href} class='py-1 underline-offset-2 transition hover:text-yellow-400 hover:underline'>
+                {nom}
+              </a>
+              <span aria-hidden='true' class='text-slate-500'>/</span>
+            </li>
+          ) : (
+            <li aria-current='page' class='text-slate-400'>{nom}</li>
+          ),
+        )}
+      </ol>
+    </nav>
+  )
+}

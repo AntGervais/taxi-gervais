@@ -24,6 +24,9 @@ npm run preview  # Preview production build locally
 - `src/pages/success.astro` - Contact form success confirmation page
 - `src/pages/admin.astro` - Admin page (Google sign-in) to manage holiday dates (see README)
 - `src/lib/conges.ts` - Holiday date logic shared by the site and `netlify/functions/`
+- `src/data/trajets.ts` - Single source for distances, durations and indicative prices of each destination
+- `src/data/pages.ts` - Page names, parents and services (breadcrumb and structured data); add every new page here
+- `src/lib/seo.ts` - schema.org structured data generated for all indexable pages
 - `src/styles/global.css` - Imports Tailwind and Font Awesome
 
 **Components** (all in `src/components/`):
