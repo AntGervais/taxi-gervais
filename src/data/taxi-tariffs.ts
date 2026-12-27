@@ -8,12 +8,12 @@ export const arrete = {
 
 // Tarifs maximums TTC de l'arrêté préfectoral (articles 2 et 3). À mettre à jour
 // chaque année : tous les prix du site en découlent.
+// L'arrêté autorise aussi 4 € par passager dès le cinquième : non facturé, donc absent du site.
 export const taxiTariffs = {
   pickup: 2.96,
   minimum: 8,
   hourly: 29.64,
   perKilometre: { A: 1.10, B: 1.65, C: 2.20, D: 3.30 },
-  extraPassenger: 4,
   extraLuggage: 2,
 };
 

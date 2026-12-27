@@ -33,13 +33,13 @@ const entreprise = {
   sameAs: [FICHE_GOOGLE],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Stationnement Place Napoléon",
+    streetAddress: "Place d'Estienne d'Orves",
     addressLocality: "La Roche-sur-Yon",
     postalCode: "85000",
     addressRegion: "Pays de la Loire",
     addressCountry: "FR",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 46.6705, longitude: -1.426 },
+  geo: { "@type": "GeoCoordinates", latitude: 46.6722, longitude: -1.4356 },
   areaServed: [
     "Vendée",
     "La Roche-sur-Yon",

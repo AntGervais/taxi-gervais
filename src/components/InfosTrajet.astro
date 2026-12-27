@@ -1,5 +1,5 @@
 ---
-import { arrete, taxiTariffs } from "../data/taxi-tariffs";
+import { arrete } from "../data/taxi-tariffs";
 import type { trajets } from "../data/trajets";
 
 interface Props {
@@ -34,8 +34,8 @@ const lignes = [
   <p class='mt-6 text-xs text-slate-500'>
     Aller simple depuis le centre de La Roche-sur-Yon, calculé selon{" "}
     <a href='/tarifs/' class='underline underline-offset-2 hover:text-slate-900'>le barème préfectoral {arrete.annee}</a>{" "}
-    avec retour à vide. Hors suppléments, péages et attente{" "}
-    ({taxiTariffs.extraPassenger} € par passager à partir du cinquième). Le prix
+    avec retour à vide. Hors suppléments, péages et attente.
+    Aucun supplément par passager, jusqu'à 8 personnes. Le prix
     dépend de vos adresses exactes.
   </p>
 </div>
