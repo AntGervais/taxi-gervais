@@ -8,7 +8,7 @@ const routes = [
     description:
       "Taxi La Roche-sur-Yon ↔ Nantes : liaisons vers l'aéroport Nantes Atlantique et la gare SNCF. Ponctualité garantie.",
     price: `${trajetsNantes.gare.prix} €`,
-    note: "Gare de Nantes, de jour : prix maximum estimé, hors suppléments et péages",
+    note: "Gare de Nantes, de jour : prix maximum estimé",
     icon: "fas fa-plane",
     link: "/taxi-nantes/",
   },
@@ -17,7 +17,7 @@ const routes = [
     description:
       "Taxi vers La Tranche-sur-Mer, Les Sables-d'Olonne et les plages de Vendée. Familles et groupes avec véhicule 8 places.",
     price: `${trajets["/taxi-la-tranche-sur-mer/"].prix} €`,
-    note: "La Tranche-sur-Mer, de jour : prix maximum estimé, hors suppléments et péages",
+    note: "La Tranche-sur-Mer, de jour : prix maximum estimé",
     icon: "fas fa-umbrella-beach",
     link: "/taxi-la-tranche-sur-mer/",
   },
@@ -26,7 +26,7 @@ const routes = [
     description:
       "Déplacements à La Roche-sur-Yon : gare SNCF, centre hospitalier, rendez-vous personnel et professionnel. Tarifs réglementés.",
     price: `à partir de ${taxiTariffs.minimum} €`,
-    note: "Minimum par course, suppléments inclus",
+    note: "Minimum par course",
     icon: "fas fa-city",
     link: "/tarifs/",
   },
